@@ -179,6 +179,20 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      {/* Brand tagline strip — bottom of footer */}
+      <div className="border-t border-slate-800 py-3 px-4 text-center">
+        <span className="font-poppins text-xs font-semibold tracking-wide flex items-center justify-center flex-wrap gap-2 sm:gap-4">
+          <span className="flex items-center gap-1.5 text-yellow-300">
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            Manikanta Food Court &amp; Live Bakery
+          </span>
+          <span className="text-slate-700">|</span>
+          <span className="text-pink-400 font-bold">
+            Thagarapuvalasa · Est. 1996
+          </span>
+        </span>
+      </div>
     </footer>
   )
 }
