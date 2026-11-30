@@ -80,7 +80,7 @@ const HeroSection = () => (
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.65, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            Thagarapuvalasa's
+            Welcome to
             <span className="block mt-1">
               <span style={{ color: '#FACC15', textShadow: '0 0 24px rgba(250,204,21,0.7)' }}>M</span>
               <span style={{ color: '#EC4899', textShadow: '0 0 24px rgba(236,72,153,0.7)' }}>F</span>
@@ -112,10 +112,6 @@ const HeroSection = () => (
               <ArrowRight className="w-4 h-4" />
             </Link>
             <WhatsAppButton label="WhatsApp Enquiry" className="text-base" />
-            <a href={business.address.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline text-base">
-              <MapPin className="w-4 h-4" style={{ color: '#FACC15' }} />
-              Location
-            </a>
           </motion.div>
 
           {/* Stats row */}
@@ -298,8 +294,8 @@ const BrandIntroSection = () => (
               <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&q=80" alt="Traditional Indian sweets"
                 className="rounded-2xl w-full h-52 object-cover shadow-md border border-slate-200" />
             </div>
-            {/* Triple-Color Badge */}
-            <div className="absolute -bottom-5 -left-5 bg-slate-950 text-white rounded-2xl p-4 shadow-2xl flex items-center gap-3"
+            {/* Badge without fixed negative position to prevent horizontal overflow */}
+            <div className="mt-4 sm:absolute sm:-bottom-5 sm:-left-5 bg-slate-950 text-white rounded-2xl p-4 shadow-2xl flex items-center gap-3"
               style={{ border: '2px solid #EC4899', boxShadow: '0 0 24px rgba(236,72,153,0.4)' }}>
               <div className="text-3xl font-black font-poppins leading-none" style={{ color: '#FACC15', textShadow: '0 0 12px rgba(250,204,21,0.6)' }}>30+</div>
               <div>

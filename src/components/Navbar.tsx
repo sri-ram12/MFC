@@ -32,18 +32,14 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Triple-Color Announcement Bar: Yellow, Pink, Sky Blue */}
+      {/* Triple-Color Announcement Bar */}
       <div className="bg-slate-950 border-b border-slate-800 text-slate-200 text-center py-2 px-4 text-xs font-semibold tracking-wide shadow-md">
         <span className="font-poppins flex items-center justify-center flex-wrap gap-2 sm:gap-4">
           <span className="flex items-center gap-1.5 text-yellow-300">
             <span className="w-2 h-2 rounded-full bg-yellow-400" />
             📞 {business.phone.primary}
           </span>
-          <span className="hidden sm:inline text-slate-600">|</span>
-          <span className="flex items-center gap-1 text-pink-300">
-            📍 Thagarapuvalasa, Visakhapatnam
-          </span>
-          <span className="hidden sm:inline text-slate-600">|</span>
+          <span className="text-slate-600">|</span>
           <span className="flex items-center gap-1 text-sky-300 font-bold">
             ⏰ Open Daily · Closes 10:30 PM
           </span>

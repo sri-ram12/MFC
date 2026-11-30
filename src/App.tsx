@@ -46,7 +46,7 @@ function App() {
     <BrowserRouter>
       <BrandIntro />
       <ScrollManager />
-      <div className="min-h-screen flex flex-col bg-stone-50">
+      <div className="min-h-screen flex flex-col bg-stone-50 overflow-x-hidden w-full max-w-[100vw]">
         <Navbar />
         <div className="flex-1">
           <AppRoutes />

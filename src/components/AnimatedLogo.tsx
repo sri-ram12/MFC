@@ -64,11 +64,8 @@ const AnimatedLogo = ({
           </filter>
         </defs>
 
-        {/* Tri-color outer glow ring */}
-        <ellipse cx="60" cy="50" rx="58" ry="48" fill="none" stroke="url(#triBorder-ic)" strokeWidth="1.5" opacity="0.4" />
-
-        {/* Architectural Signage Frame */}
-        <rect x="4" y="4" width="112" height="92" rx="16" fill="url(#slatBg-ic)" stroke="url(#triBorder-ic)" strokeWidth="3" />
+        {/* Architectural Signage Frame without border */}
+        <rect x="4" y="4" width="112" height="92" rx="16" fill="url(#slatBg-ic)" />
         <rect x="10" y="10" width="100" height="80" rx="11" fill="url(#verticalSlats-ic)" />
 
         {/* M (Yellow) */}
@@ -162,22 +159,21 @@ const AnimatedLogo = ({
         transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Architectural Signage Box */}
+      {/* Architectural Signage Box without outer border */}
       <motion.div
         className="relative z-10 rounded-2xl shadow-2xl overflow-hidden"
         style={{
           width: frameWidth,
           height: frameHeight,
-          padding: '3px',
-          background: 'linear-gradient(135deg, #FACC15 0%, #EC4899 50%, #38BDF8 100%)',
-          boxShadow: '0 0 40px rgba(236,72,153,0.5), 0 0 60px rgba(56,189,248,0.3), 0 0 80px rgba(250,204,21,0.3)',
+          backgroundColor: '#0F172A',
+          boxShadow: '0 0 35px rgba(236,72,153,0.35), 0 0 55px rgba(56,189,248,0.25)',
         }}
         initial={doAnimate ? { scale: 0.85, opacity: 0 } : {}}
         animate={doAnimate ? { scale: 1, opacity: 1 } : {}}
         transition={{ type: 'spring', stiffness: 240, damping: 20 }}
       >
         <div
-          className="relative w-full h-full rounded-[13px] flex flex-col items-center justify-center overflow-hidden px-4 py-3"
+          className="relative w-full h-full rounded-2xl flex flex-col items-center justify-center overflow-hidden px-4 py-3"
           style={{
             backgroundColor: '#0F172A',
             backgroundImage: 'repeating-linear-gradient(90deg, rgba(2,6,23,0.75) 0px, rgba(2,6,23,0.75) 4px, rgba(30,41,59,0.5) 4px, rgba(30,41,59,0.5) 8px)',
