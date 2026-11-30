@@ -27,89 +27,38 @@ const AnimatedLogo = ({
 
   if (variant === 'icon') {
     return (
-      <motion.svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 120 100"
-        width={size}
-        height={size * 0.83}
-        className={className}
-        initial={doAnimate ? { scale: 0.75, opacity: 0 } : {}}
+      <motion.div
+        className={`relative inline-flex flex-col items-center justify-center ${className}`}
+        initial={doAnimate ? { scale: 0.8, opacity: 0 } : {}}
         animate={doAnimate ? { scale: 1, opacity: 1 } : {}}
-        transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+        transition={{ type: 'spring', stiffness: 280, damping: 20 }}
       >
-        <defs>
-          <linearGradient id="slatBg-ic" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0F172A" />
-            <stop offset="100%" stopColor="#1E293B" />
-          </linearGradient>
-          <linearGradient id="triBorder-ic" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FACC15" />
-            <stop offset="50%" stopColor="#EC4899" />
-            <stop offset="100%" stopColor="#38BDF8" />
-          </linearGradient>
-          <pattern id="verticalSlats-ic" width="6" height="10" patternUnits="userSpaceOnUse">
-            <rect width="3" height="10" fill="#0B1120" opacity="0.6" />
-          </pattern>
-          <filter id="glow-y-ic">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-          <filter id="glow-p-ic">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-          <filter id="glow-b-ic">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-
-        {/* Architectural Signage Frame without border */}
-        <rect x="4" y="4" width="112" height="92" rx="16" fill="url(#slatBg-ic)" />
-        <rect x="10" y="10" width="100" height="80" rx="11" fill="url(#verticalSlats-ic)" />
-
-        {/* M (Yellow) */}
-        <text x="30" y="62" fontFamily="Poppins, Arial Black, sans-serif" fontWeight="900" fontSize="40"
-          fill="#FACC15" textAnchor="middle" filter="url(#glow-y-ic)"
-          style={{ textShadow: '0 0 12px #FACC15' }}>M</text>
-
-        {/* F (Pink) */}
-        <text x="60" y="62" fontFamily="Poppins, Arial Black, sans-serif" fontWeight="900" fontSize="40"
-          fill="#EC4899" textAnchor="middle" filter="url(#glow-p-ic)">F</text>
-
-        {/* C (Sky Blue) */}
-        <text x="90" y="62" fontFamily="Poppins, Arial Black, sans-serif" fontWeight="900" fontSize="40"
-          fill="#38BDF8" textAnchor="middle" filter="url(#glow-b-ic)">C</text>
-
-        {/* MANIKANTA in Yellow */}
-        <text x="60" y="78" fontFamily="Poppins, sans-serif" fontWeight="800" fontSize="9"
-          fill="#FACC15" letterSpacing="1.8" textAnchor="middle">MANIKANTA</text>
-
-        {/* FOOD COURT pill in Pink + White */}
-        <rect x="22" y="81" width="76" height="11" rx="4" fill="#EC4899" />
-        <text x="60" y="89.5" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="6.5"
-          fill="#FFFFFF" letterSpacing="1.6" textAnchor="middle">FOOD COURT</text>
-      </motion.svg>
+        <div className="flex items-center tracking-tight leading-none gap-1 select-none">
+          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.45, color: '#FACC15', textShadow: '0 0 16px rgba(250,204,21,0.7)' }}>M</span>
+          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.45, color: '#EC4899', textShadow: '0 0 16px rgba(236,72,153,0.7)' }}>F</span>
+          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.45, color: '#38BDF8', textShadow: '0 0 16px rgba(56,189,248,0.7)' }}>C</span>
+        </div>
+      </motion.div>
     )
   }
 
   if (variant === 'text') {
     return (
       <motion.div
-        className={`flex flex-col ${className}`}
+        className={`flex flex-col items-center ${className}`}
         initial={doAnimate ? { opacity: 0, y: -6 } : {}}
         animate={doAnimate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.4 }}
       >
-        <div className="flex items-center tracking-tight leading-none gap-0.5">
-          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.6, color: '#FACC15', textShadow: '0 0 20px rgba(250,204,21,0.6)' }}>M</span>
-          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.6, color: '#EC4899', textShadow: '0 0 20px rgba(236,72,153,0.6)' }}>F</span>
-          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.6, color: '#38BDF8', textShadow: '0 0 20px rgba(56,189,248,0.6)' }}>C</span>
+        <div className="flex items-center tracking-tight leading-none gap-1">
+          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#FACC15', textShadow: '0 0 25px rgba(250,204,21,0.7)' }}>M</span>
+          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#EC4899', textShadow: '0 0 25px rgba(236,72,153,0.7)' }}>F</span>
+          <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#38BDF8', textShadow: '0 0 25px rgba(56,189,248,0.7)' }}>C</span>
         </div>
         <span style={{
-          fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: size / 10,
+          fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: size / 9.5,
           color: isLight ? '#FACC15' : '#0F172A', letterSpacing: '0.16em',
-          textTransform: 'uppercase', marginTop: 3,
+          textTransform: 'uppercase', marginTop: 4,
         }}>
           Manikanta Food Court
         </span>
@@ -117,190 +66,263 @@ const AnimatedLogo = ({
     )
   }
 
-  // ─── FULL Architectural Signage with Premium Tri-Color Kinetic FX ───
-  const frameWidth = size * 1.15
-  const frameHeight = size * 0.85
-
+  // ─── FULL Pure Floating Kinetic Motional Logo (NO BOX, CENTRE OF ATTRACTION) ───
   return (
     <motion.div
-      className={`relative flex flex-col items-center ${className}`}
-      initial={doAnimate ? { opacity: 0, y: 16 } : {}}
-      animate={doAnimate ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className={`relative flex flex-col items-center justify-center select-none ${className}`}
+      initial={doAnimate ? { opacity: 0, scale: 0.82 } : {}}
+      animate={doAnimate ? { opacity: 1, scale: 1 } : {}}
+      transition={{ type: 'spring', stiffness: 220, damping: 20 }}
     >
-      {/* Rotating tri-color glow ring behind the box */}
+      {/* Dynamic Ambient Radiant Halo / Glow Behind Pure Letters */}
       {doAnimate && (
         <motion.div
           className="absolute rounded-full pointer-events-none"
           style={{
-            width: frameWidth * 1.18,
-            height: frameHeight * 1.18,
+            width: size * 1.5,
+            height: size * 1.1,
             top: '50%',
             left: '50%',
             translateX: '-50%',
             translateY: '-50%',
-            background: 'conic-gradient(from 0deg, #FACC15 0%, #EC4899 33%, #38BDF8 66%, #FACC15 100%)',
-            filter: 'blur(22px)',
-            opacity: 0.35,
+            background: 'radial-gradient(ellipse at center, rgba(236,72,153,0.35) 0%, rgba(250,204,21,0.25) 40%, rgba(56,189,248,0.25) 70%, transparent 85%)',
+            filter: 'blur(32px)',
           }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+          animate={{
+            scale: [0.92, 1.12, 0.92],
+            opacity: [0.6, 0.95, 0.6],
+          }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
         />
       )}
 
-      {/* Triple-color ambient spotlight blobs */}
-      <motion.div
-        className="absolute -inset-6 rounded-3xl pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse at 20% 50%, rgba(250,204,21,0.45) 0%, transparent 60%), radial-gradient(ellipse at 50% 50%, rgba(236,72,153,0.45) 0%, transparent 60%), radial-gradient(ellipse at 80% 50%, rgba(56,189,248,0.45) 0%, transparent 60%)',
-          filter: 'blur(28px)',
-        }}
-        animate={doAnimate ? { opacity: [0.5, 0.9, 0.5], scale: [0.95, 1.05, 0.95] } : {}}
-        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Architectural Signage Box without outer border */}
-      <motion.div
-        className="relative z-10 rounded-2xl shadow-2xl overflow-hidden"
-        style={{
-          width: frameWidth,
-          height: frameHeight,
-          backgroundColor: '#0F172A',
-          boxShadow: '0 0 35px rgba(236,72,153,0.35), 0 0 55px rgba(56,189,248,0.25)',
-        }}
-        initial={doAnimate ? { scale: 0.85, opacity: 0 } : {}}
-        animate={doAnimate ? { scale: 1, opacity: 1 } : {}}
-        transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-      >
-        <div
-          className="relative w-full h-full rounded-2xl flex flex-col items-center justify-center overflow-hidden px-4 py-3"
+      {/* Rotating Conic Ring for Centerpiece Energy */}
+      {doAnimate && (
+        <motion.div
+          className="absolute rounded-full pointer-events-none"
           style={{
-            backgroundColor: '#0F172A',
-            backgroundImage: 'repeating-linear-gradient(90deg, rgba(2,6,23,0.75) 0px, rgba(2,6,23,0.75) 4px, rgba(30,41,59,0.5) 4px, rgba(30,41,59,0.5) 8px)',
+            width: size * 1.4,
+            height: size * 1.4,
+            top: '50%',
+            left: '50%',
+            translateX: '-50%',
+            translateY: '-50%',
+            background: 'conic-gradient(from 0deg, rgba(250,204,21,0.4) 0%, rgba(236,72,153,0.5) 33%, rgba(56,189,248,0.4) 66%, rgba(250,204,21,0.4) 100%)',
+            filter: 'blur(35px)',
+            opacity: 0.35,
+          }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+        />
+      )}
+
+      {/* Top 3 Pulsing Cosmic Dots */}
+      <div className="flex items-center gap-3 mb-2 relative z-10">
+        {[
+          { color: '#FACC15', glow: 'rgba(250,204,21,0.9)', delay: 0 },
+          { color: '#EC4899', glow: 'rgba(236,72,153,0.9)', delay: 0.25 },
+          { color: '#38BDF8', glow: 'rgba(56,189,248,0.9)', delay: 0.5 },
+        ].map(({ color, glow, delay }) => (
+          <motion.span
+            key={color}
+            className="w-3 h-3 rounded-full"
+            style={{ backgroundColor: color, boxShadow: `0 0 12px ${glow}` }}
+            animate={doAnimate ? { scale: [1, 1.6, 1], opacity: [0.7, 1, 0.7] } : {}}
+            transition={{ duration: 1.8, repeat: Infinity, delay }}
+          />
+        ))}
+      </div>
+
+      {/* ── HIGH-ENERGY KINETIC M - F - C LETTERS ── */}
+      <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3 leading-none my-1">
+        {/* M Letter (Yellow) */}
+        <motion.span
+          initial={doAnimate ? { y: -45, opacity: 0, scale: 0.6 } : {}}
+          animate={
+            doAnimate
+              ? {
+                  y: [0, -8, 0],
+                  scale: [1, 1.04, 1],
+                  opacity: 1,
+                }
+              : {}
+          }
+          transition={
+            doAnimate
+              ? {
+                  y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+                  scale: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+                  opacity: { duration: 0.5 },
+                }
+              : {}
+          }
+          style={{
+            fontFamily: 'Poppins, Arial Black, sans-serif',
+            fontWeight: 900,
+            fontSize: size * 0.52,
+            color: '#FACC15',
+            textShadow: '0 0 25px rgba(250,204,21,0.85), 0 4px 30px rgba(250,204,21,0.5)',
+            display: 'inline-block',
           }}
         >
-          {/* Animated Light Sweep */}
-          {doAnimate && (
-            <motion.div
-              className="absolute inset-0 pointer-events-none z-20"
-              style={{ background: 'linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.18) 50%, transparent 75%)' }}
-              initial={{ x: '-120%' }}
-              animate={{ x: '140%' }}
-              transition={{ duration: 2.0, repeat: Infinity, repeatDelay: 3.8, ease: 'easeInOut' }}
-            />
-          )}
+          M
+        </motion.span>
 
-          {/* Top pulsing tri-color accent dots */}
-          <div className="flex items-center gap-2 mb-2">
-            {[
-              { color: '#FACC15', shadow: 'rgba(250,204,21,0.9)', delay: 0 },
-              { color: '#EC4899', shadow: 'rgba(236,72,153,0.9)', delay: 0.3 },
-              { color: '#38BDF8', shadow: 'rgba(56,189,248,0.9)', delay: 0.6 },
-            ].map(({ color, shadow, delay }) => (
-              <motion.span
-                key={color}
-                className="w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: color, boxShadow: `0 0 8px ${shadow}` }}
-                animate={doAnimate ? { scale: [1, 1.5, 1], opacity: [0.8, 1, 0.8] } : {}}
-                transition={{ duration: 1.6, repeat: Infinity, delay }}
-              />
-            ))}
-          </div>
+        {/* F Letter (Pink) */}
+        <motion.span
+          initial={doAnimate ? { y: 45, opacity: 0, scale: 0.6 } : {}}
+          animate={
+            doAnimate
+              ? {
+                  y: [0, 8, 0],
+                  scale: [1, 1.05, 1],
+                  opacity: 1,
+                }
+              : {}
+          }
+          transition={
+            doAnimate
+              ? {
+                  y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
+                  scale: { duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
+                  opacity: { duration: 0.5, delay: 0.15 },
+                }
+              : {}
+          }
+          style={{
+            fontFamily: 'Poppins, Arial Black, sans-serif',
+            fontWeight: 900,
+            fontSize: size * 0.52,
+            color: '#EC4899',
+            textShadow: '0 0 25px rgba(236,72,153,0.85), 0 4px 30px rgba(236,72,153,0.5)',
+            display: 'inline-block',
+          }}
+        >
+          F
+        </motion.span>
 
-          {/* Staggered M F C with NEON glow + bounce */}
-          <div className="flex items-baseline justify-center gap-2 leading-none select-none">
-            {[
-              { letter: 'M', color: '#FACC15', glow: 'rgba(250,204,21,0.8)', delay: 0.08 },
-              { letter: 'F', color: '#EC4899', glow: 'rgba(236,72,153,0.8)', delay: 0.2 },
-              { letter: 'C', color: '#38BDF8', glow: 'rgba(56,189,248,0.8)', delay: 0.32 },
-            ].map(({ letter, color, glow, delay }) => (
-              <motion.span
-                key={letter}
-                initial={doAnimate ? { y: -32, opacity: 0, scale: 0.5 } : {}}
-                animate={doAnimate ? { y: 0, opacity: 1, scale: 1 } : {}}
-                transition={{ type: 'spring', stiffness: 320, damping: 16, delay }}
-                style={{
-                  fontFamily: 'Poppins, Arial Black, sans-serif',
-                  fontWeight: 900,
-                  fontSize: size * 0.36,
-                  color,
-                  textShadow: `0 0 20px ${glow}, 0 4px 24px ${glow}`,
-                  display: 'inline-block',
-                }}
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </div>
+        {/* C Letter (Sky Blue) */}
+        <motion.span
+          initial={doAnimate ? { y: -45, opacity: 0, scale: 0.6 } : {}}
+          animate={
+            doAnimate
+              ? {
+                  y: [0, -8, 0],
+                  scale: [1, 1.04, 1],
+                  opacity: 1,
+                }
+              : {}
+          }
+          transition={
+            doAnimate
+              ? {
+                  y: { duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
+                  scale: { duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
+                  opacity: { duration: 0.5, delay: 0.3 },
+                }
+              : {}
+          }
+          style={{
+            fontFamily: 'Poppins, Arial Black, sans-serif',
+            fontWeight: 900,
+            fontSize: size * 0.52,
+            color: '#38BDF8',
+            textShadow: '0 0 25px rgba(56,189,248,0.85), 0 4px 30px rgba(56,189,248,0.5)',
+            display: 'inline-block',
+          }}
+        >
+          C
+        </motion.span>
+      </div>
 
-          {/* MANIKANTA — yellow letter-spacing reveal */}
-          <motion.div
-            initial={doAnimate ? { opacity: 0, letterSpacing: '0.4em' } : {}}
-            animate={doAnimate ? { opacity: 1, letterSpacing: '0.18em' } : {}}
-            transition={{ duration: 0.55, delay: 0.38 }}
-            style={{
-              fontFamily: 'Poppins, sans-serif',
-              fontWeight: 800,
-              fontSize: size * 0.09,
-              color: '#FACC15',
-              textTransform: 'uppercase',
-              marginTop: 3,
-              textShadow: '0 0 10px rgba(250,204,21,0.6)',
-            }}
-          >
-            MANIKANTA
-          </motion.div>
-
-          {/* FOOD COURT on Pink Banner — scaleX reveal */}
-          <motion.div
-            initial={doAnimate ? { scaleX: 0, opacity: 0 } : {}}
-            animate={doAnimate ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.42, delay: 0.48, ease: 'backOut' }}
-            className="mt-1.5 px-3 py-0.5 rounded-md"
-            style={{ backgroundColor: '#EC4899', boxShadow: '0 0 14px rgba(236,72,153,0.7)' }}
-          >
-            <span style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 800,
-              fontSize: size * 0.057,
-              color: '#FFFFFF',
-              letterSpacing: '0.26em',
-              textTransform: 'uppercase',
-              display: 'block',
-            }}>
-              FOOD COURT
-            </span>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Sub-label below signage */}
+      {/* MANIKANTA In Neon Yellow Lettering */}
       <motion.div
-        className="text-center mt-3"
-        initial={doAnimate ? { opacity: 0, y: 8 } : {}}
-        animate={doAnimate ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.4, delay: 0.55 }}
-      >
-        <div className="flex items-center justify-center gap-1.5 mb-1">
-          {[
-            { color: '#FACC15', shadow: '0 0 8px rgba(250,204,21,0.8)' },
-            { color: '#EC4899', shadow: '0 0 8px rgba(236,72,153,0.8)' },
-            { color: '#38BDF8', shadow: '0 0 8px rgba(56,189,248,0.8)' },
-          ].map(({ color, shadow }) => (
-            <span key={color} className="w-6 h-1 rounded-full" style={{ backgroundColor: color, boxShadow: shadow }} />
-          ))}
-        </div>
-        <div style={{
-          fontFamily: 'Inter, sans-serif',
-          fontWeight: 600,
-          fontSize: Math.max(10, size * 0.048),
-          color: isLight ? '#E2E8F0' : '#475569',
-          letterSpacing: '0.12em',
+        className="relative z-10"
+        initial={doAnimate ? { opacity: 0, letterSpacing: '0.45em' } : {}}
+        animate={
+          doAnimate
+            ? {
+                opacity: 1,
+                letterSpacing: ['0.2em', '0.26em', '0.2em'],
+              }
+            : {}
+        }
+        transition={{
+          letterSpacing: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+          opacity: { duration: 0.6, delay: 0.35 },
+        }}
+        style={{
+          fontFamily: 'Poppins, sans-serif',
+          fontWeight: 800,
+          fontSize: size * 0.11,
+          color: '#FACC15',
+          textTransform: 'uppercase',
           marginTop: 4,
-        }}>
-          Thagarapuvalasa · Est. 1996
-        </div>
+          textShadow: '0 0 16px rgba(250,204,21,0.7)',
+        }}
+      >
+        MANIKANTA
       </motion.div>
+
+      {/* FOOD COURT In Vivid Pink Glowing Banner */}
+      <motion.div
+        className="relative z-10 mt-2 px-4 py-1 rounded-full shadow-lg"
+        style={{
+          background: 'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
+          boxShadow: '0 0 20px rgba(236,72,153,0.75), 0 0 40px rgba(236,72,153,0.4)',
+        }}
+        initial={doAnimate ? { scaleX: 0, opacity: 0 } : {}}
+        animate={
+          doAnimate
+            ? {
+                scaleX: 1,
+                opacity: 1,
+                scale: [1, 1.05, 1],
+              }
+            : {}
+        }
+        transition={{
+          scale: { duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 },
+          scaleX: { duration: 0.5, delay: 0.45, ease: 'backOut' },
+          opacity: { duration: 0.5, delay: 0.45 },
+        }}
+      >
+        <span
+          style={{
+            fontFamily: 'Inter, sans-serif',
+            fontWeight: 800,
+            fontSize: size * 0.068,
+            color: '#FFFFFF',
+            letterSpacing: '0.28em',
+            textTransform: 'uppercase',
+            display: 'block',
+          }}
+        >
+          FOOD COURT
+        </span>
+      </motion.div>
+
+      {/* Tri-Color Animated Underline Accent */}
+      <div className="relative z-10 flex items-center justify-center gap-2 mt-3">
+        <motion.span
+          className="h-1 rounded-full bg-yellow-400"
+          style={{ width: size * 0.18, boxShadow: '0 0 8px rgba(250,204,21,0.8)' }}
+          animate={doAnimate ? { width: [size * 0.18, size * 0.28, size * 0.18] } : {}}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.span
+          className="h-1 rounded-full bg-pink-500"
+          style={{ width: size * 0.24, boxShadow: '0 0 8px rgba(236,72,153,0.8)' }}
+          animate={doAnimate ? { width: [size * 0.24, size * 0.16, size * 0.24] } : {}}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        />
+        <motion.span
+          className="h-1 rounded-full bg-sky-400"
+          style={{ width: size * 0.18, boxShadow: '0 0 8px rgba(56,189,248,0.8)' }}
+          animate={doAnimate ? { width: [size * 0.18, size * 0.28, size * 0.18] } : {}}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        />
+      </div>
     </motion.div>
   )
 }

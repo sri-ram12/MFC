@@ -12,192 +12,116 @@ import { galleryImages } from '../data/gallery'
 
 // ─── Hero Section ─────────────────────────────────────────────
 const HeroSection = () => (
-  <section className="relative min-h-screen flex items-center overflow-hidden bg-slate-950">
+  <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── RIGHT SIDE: Bakery image — clearly visible, minimal overlay ── */}
+    {/* ── Bakery background — clearly visible, balanced cinematic fade ── */}
     <div className="absolute inset-0 z-0">
-      {/* Full-width bakery background — RIGHT half fully visible */}
       <img
         src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1800&q=90"
         alt="MFC bakery fresh pastries and cakes"
         className="w-full h-full object-cover object-center"
         style={{ objectPosition: 'center 40%' }}
       />
-      {/* Left side dark fade for text readability */}
+      {/* Centered cinematic vignette overlay so central logo & text pop brightly while bakery stays visible */}
       <div className="absolute inset-0"
-        style={{ background: 'linear-gradient(90deg, rgba(15,23,42,0.97) 0%, rgba(15,23,42,0.88) 38%, rgba(15,23,42,0.45) 62%, rgba(15,23,42,0.08) 100%)' }} />
-      {/* Bottom fade */}
+        style={{ background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.92) 55%, rgba(15,23,42,0.98) 100%)' }} />
       <div className="absolute inset-0"
-        style={{ background: 'linear-gradient(to top, rgba(15,23,42,0.85) 0%, transparent 40%)' }} />
+        style={{ background: 'linear-gradient(to top, rgba(15,23,42,0.9) 0%, transparent 40%)' }} />
     </div>
 
-    {/* Tri-color ambient glows (left side only, over text area) */}
-    <div className="absolute top-1/4 left-0 w-72 h-72 rounded-full blur-3xl pointer-events-none"
-      style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.3) 0%, transparent 70%)' }} />
-    <div className="absolute top-1/2 left-16 w-80 h-80 rounded-full blur-3xl pointer-events-none"
-      style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.35) 0%, transparent 70%)' }} />
-    <div className="absolute bottom-1/4 left-24 w-72 h-72 rounded-full blur-3xl pointer-events-none"
+    {/* Tri-color ambient glows centered around the logo */}
+    <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+      style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.3) 0%, rgba(250,204,21,0.2) 50%, transparent 70%)' }} />
+    <div className="absolute top-1/2 left-1/4 w-72 h-72 rounded-full blur-3xl pointer-events-none"
       style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.25) 0%, transparent 70%)' }} />
 
-    {/* ── CONTENT: Two-column layout ── */}
-    <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center min-h-[88vh]">
+    {/* ── CONTENT: Centered Hero with Logo as the Supreme Center of Attraction ── */}
+    <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-14 sm:pb-20 text-center flex flex-col items-center">
 
-        {/* ── LEFT: Text + Logo ── */}
-        <div className="flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
+      {/* RATING PILL AT TOP */}
+      <motion.div
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.1, duration: 0.5 }}
+        className="inline-flex items-center gap-2.5 bg-slate-900/90 border border-pink-500/50 text-white rounded-full px-4 py-1.5 text-xs sm:text-sm font-poppins font-medium mb-6 backdrop-blur-md shadow-xl"
+        style={{ boxShadow: '0 0 25px rgba(236,72,153,0.3)' }}
+      >
+        <span className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FACC15', boxShadow: '0 0 6px #FACC15' }} />
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#EC4899', boxShadow: '0 0 6px #EC4899' }} />
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#38BDF8', boxShadow: '0 0 6px #38BDF8' }} />
+        </span>
+        <Star className="w-3.5 h-3.5" style={{ fill: '#FACC15', color: '#FACC15' }} />
+        <span>4.0 ★ · 3,899 Reviews · Food Court &amp; Bakery</span>
+      </motion.div>
 
-          {/* BIG Animated Full Logo */}
-          <motion.div
-            initial={{ opacity: 0, y: -30, scale: 0.85 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.05 }}
-            className="mb-6 sm:mb-8 flex justify-center lg:justify-start"
-          >
-            <AnimatedLogo variant="full" size={typeof window !== 'undefined' && window.innerWidth < 640 ? 150 : 200} animate={true} colorScheme="light" />
-          </motion.div>
+      {/* ── THE SUPREME CENTER OF ATTRACTION: KINETIC ANIMATED LOGO ── */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.75 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 20, delay: 0.2 }}
+        className="my-3 sm:my-5 flex justify-center items-center"
+      >
+        <AnimatedLogo variant="full" size={typeof window !== 'undefined' && window.innerWidth < 640 ? 190 : 250} animate={true} colorScheme="light" />
+      </motion.div>
 
-          {/* Rating pill */}
-          <motion.div
-            initial={{ x: -30, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.55, duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 self-start bg-slate-900/90 border border-pink-500/50 text-white rounded-full px-4 py-1.5 text-xs sm:text-sm font-poppins font-medium mb-5 backdrop-blur-md"
-            style={{ boxShadow: '0 0 20px rgba(236,72,153,0.25)' }}
-          >
-            <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FACC15', boxShadow: '0 0 6px #FACC15' }} />
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#EC4899', boxShadow: '0 0 6px #EC4899' }} />
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#38BDF8', boxShadow: '0 0 6px #38BDF8' }} />
-            </span>
-            <Star className="w-3.5 h-3.5" style={{ fill: '#FACC15', color: '#FACC15' }} />
-            <span>4.0 ★ · 3,899 Reviews · Food Court &amp; Bakery</span>
-          </motion.div>
+      {/* HEADLINE */}
+      <motion.h1
+        className="text-3xl sm:text-5xl font-black text-white leading-tight mt-4 mb-3 max-w-3xl"
+        initial={{ y: 25, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.45, duration: 0.6 }}
+      >
+        The Authentic Multi-Cuisine Dining &amp;{' '}
+        <span className="text-gradient-brand">Bakery Experience</span>
+      </motion.h1>
 
-          {/* Headline */}
-          <motion.h1
-            className="text-4xl sm:text-5xl font-black text-white leading-tight mb-4"
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.65, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Welcome to
-            <span className="block mt-1">
-              <span style={{ color: '#FACC15', textShadow: '0 0 24px rgba(250,204,21,0.7)' }}>M</span>
-              <span style={{ color: '#EC4899', textShadow: '0 0 24px rgba(236,72,153,0.7)' }}>F</span>
-              <span style={{ color: '#38BDF8', textShadow: '0 0 24px rgba(56,189,248,0.7)' }}>C</span>{' '}
-              <span className="text-gradient-brand">Food Court</span>
-            </span>
-          </motion.h1>
+      {/* DESCRIPTION */}
+      <motion.p
+        className="text-slate-300 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.55, duration: 0.6 }}
+      >
+        Biryanis, starters, Indo-Chinese, North Indian, Pizza, Burgers —
+        plus our legendary live bakery and traditional sweets counter since 1996.
+      </motion.p>
 
-          {/* Description */}
-          <motion.p
-            className="text-slate-300 text-base leading-relaxed mb-8 max-w-md"
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.78, duration: 0.6 }}
-          >
-            Biryanis, starters, Indo-Chinese, North Indian, Pizza, Burgers —
-            plus our legendary bakery &amp; sweets since 1996.
-          </motion.p>
+      {/* CTA BUTTONS */}
+      <motion.div
+        className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.65, duration: 0.5 }}
+      >
+        <Link to="/menu" className="btn-primary text-base px-8 py-3.5">
+          <span>Explore Menu</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+        <WhatsAppButton label="WhatsApp Enquiry" className="text-base px-8 py-3.5" />
+      </motion.div>
 
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex flex-wrap items-center gap-3 mb-10"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.5 }}
-          >
-            <Link to="/menu" className="btn-primary text-base">
-              <span>Explore Menu</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <WhatsAppButton label="WhatsApp Enquiry" className="text-base" />
-          </motion.div>
-
-          {/* Stats row */}
-          <motion.div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.05, duration: 0.5 }}
-          >
-            {[
-              { icon: Star,  label: '4.0 Rating',    sub: '3,899 Reviews',    color: '#FACC15', glow: 'rgba(250,204,21,0.3)' },
-              { icon: Users, label: 'Family Dining', sub: 'Two-Floor Seating', color: '#EC4899', glow: 'rgba(236,72,153,0.3)' },
-              { icon: Clock, label: 'Open Daily',    sub: 'Closes 10:30 PM',  color: '#38BDF8', glow: 'rgba(56,189,248,0.3)' },
-              { icon: Award, label: 'Est. 1996',     sub: '30+ Years Legacy', color: '#FFFFFF', glow: 'rgba(255,255,255,0.1)' },
-            ].map(({ icon: Icon, label, sub, color, glow }) => (
-              <div key={label} className="bg-slate-900/85 backdrop-blur-md rounded-2xl p-3 border border-slate-800"
-                style={{ boxShadow: `0 0 14px ${glow}` }}>
-                <Icon className="w-4 h-4 mb-1" style={{ color }} />
-                <div className="text-xs font-poppins font-bold text-white leading-tight">{label}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{sub}</div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* ── RIGHT: Floating Bakery image card — CLEARLY visible ── */}
-        <motion.div
-          className="hidden lg:flex flex-col items-center justify-center gap-5"
-          initial={{ opacity: 0, x: 60, scale: 0.92 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 160, damping: 22, delay: 0.3 }}
-        >
-          {/* Main large bakery image */}
-          <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl"
-            style={{ border: '3px solid transparent', background: 'linear-gradient(#0F172A,#0F172A) padding-box, linear-gradient(135deg,#FACC15,#EC4899,#38BDF8) border-box', boxShadow: '0 0 50px rgba(236,72,153,0.4), 0 0 80px rgba(56,189,248,0.2)' }}>
-            <img
-              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=90"
-              alt="Fresh bakery items at MFC"
-              className="w-full h-72 object-cover"
-              style={{ objectPosition: 'center 30%' }}
-            />
-            {/* Tri-color bottom label */}
-            <div className="absolute bottom-0 left-0 right-0 px-4 py-3"
-              style={{ background: 'linear-gradient(to top, rgba(15,23,42,0.95) 0%, transparent 100%)' }}>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FACC15' }} />
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#EC4899' }} />
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#38BDF8' }} />
-                <span className="text-xs font-poppins font-bold text-white tracking-wider">MFC Bakery & Sweets</span>
-              </div>
-            </div>
+      {/* STATS ROW */}
+      <motion.div
+        className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl mx-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.75, duration: 0.5 }}
+      >
+        {[
+          { icon: Star,  label: '4.0 Rating',    sub: '3,899 Reviews',    color: '#FACC15', glow: 'rgba(250,204,21,0.35)' },
+          { icon: Users, label: 'Family Dining', sub: 'Two-Floor Seating', color: '#EC4899', glow: 'rgba(236,72,153,0.35)' },
+          { icon: Clock, label: 'Open Daily',    sub: 'Closes 10:30 PM',  color: '#38BDF8', glow: 'rgba(56,189,248,0.35)' },
+          { icon: Award, label: 'Est. 1996',     sub: '30+ Years Legacy', color: '#FFFFFF', glow: 'rgba(255,255,255,0.15)' },
+        ].map(({ icon: Icon, label, sub, color, glow }) => (
+          <div key={label} className="bg-slate-900/80 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-slate-800 transition-transform hover:-translate-y-1"
+            style={{ boxShadow: `0 0 16px ${glow}` }}>
+            <Icon className="w-5 h-5 mx-auto mb-1.5" style={{ color }} />
+            <div className="text-xs sm:text-sm font-poppins font-bold text-white leading-tight">{label}</div>
+            <div className="text-[10px] sm:text-xs text-slate-400 mt-0.5">{sub}</div>
           </div>
-
-          {/* Two smaller bakery image tiles */}
-          <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
-            {[
-              { src: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=85', alt: 'Celebration cake', label: 'Custom Cakes', color: '#FACC15' },
-              { src: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=85', alt: 'Fresh pastries', label: 'Pastries', color: '#EC4899' },
-            ].map(({ src, alt, label, color }) => (
-              <div key={label} className="relative rounded-2xl overflow-hidden shadow-xl"
-                style={{ border: `2px solid ${color}55`, boxShadow: `0 0 20px ${color}30` }}>
-                <img src={src} alt={alt} className="w-full h-32 object-cover" />
-                <div className="absolute bottom-0 left-0 right-0 px-2 py-1.5"
-                  style={{ background: 'linear-gradient(to top, rgba(15,23,42,0.9) 0%, transparent 100%)' }}>
-                  <span className="text-[11px] font-poppins font-bold" style={{ color }}>{label}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Floating badge */}
-          <motion.div
-            className="flex items-center gap-3 rounded-2xl px-5 py-3"
-            style={{ background: 'rgba(15,23,42,0.95)', border: '1.5px solid rgba(236,72,153,0.5)', boxShadow: '0 0 24px rgba(236,72,153,0.3)' }}
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span className="text-2xl font-black font-poppins" style={{ color: '#FACC15', textShadow: '0 0 10px rgba(250,204,21,0.6)' }}>30+</span>
-            <div>
-              <div className="text-xs font-bold text-white uppercase tracking-wider">Years of Taste</div>
-              <div className="text-[10px]" style={{ color: '#38BDF8' }}>Thagarapuvalasa · Est. 1996</div>
-            </div>
-          </motion.div>
-        </motion.div>
-
-      </div>
+        ))}
+      </motion.div>
     </div>
   </section>
 )
