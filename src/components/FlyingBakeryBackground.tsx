@@ -9,231 +9,173 @@ interface FloatingItem {
   top: string
   left?: string
   right?: string
-  floatDuration: number
-  delay: number
-  driftY: number[]
+  color: string
+  // Dynamic 2D kinetic trajectory parameters
   driftX: number[]
-  rotateRange: number[]
-  scale: number
-  blur?: string
-  zIndex: number
-  badgeColor: string
+  driftY: number[]
+  duration: number
+  delay: number
 }
 
 const bakeryElements: FloatingItem[] = [
-  // 1. Layered Celebration Chocolate & Berry Cake (Top Left)
+  // 1. Layered Celebration Chocolate Cake (Top-Left)
   {
     id: 1,
     img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=85',
     alt: 'Decadent Celebration Chocolate Cake',
     name: 'Celebration Cake',
-    size: 130,
-    top: '12%',
+    size: 135,
+    top: '10%',
     left: '4%',
-    floatDuration: 5.5,
+    color: '#EC4899',
+    driftX: [0, 18, -10, 14, 0],
+    driftY: [0, -22, 16, -18, 0],
+    duration: 6.2,
     delay: 0.1,
-    driftY: [0, -18, 0, 12, 0],
-    driftX: [0, 8, 0, -8, 0],
-    rotateRange: [0, 4, 0, -3, 0],
-    scale: 1,
-    zIndex: 20,
-    badgeColor: '#EC4899',
   },
-  // 2. Fresh Golden Croissant & Pastry (Top Right)
+  // 2. Fresh Golden Croissant (Top-Right)
   {
     id: 2,
     img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=85',
     alt: 'Golden Flaky French Croissants',
     name: 'Butter Croissant',
-    size: 120,
-    top: '14%',
-    right: '5%',
-    floatDuration: 6.2,
+    size: 125,
+    top: '12%',
+    right: '4%',
+    color: '#FACC15',
+    driftX: [0, -16, 12, -18, 0],
+    driftY: [0, 20, -18, 14, 0],
+    duration: 5.8,
     delay: 0.3,
-    driftY: [0, 16, 0, -14, 0],
-    driftX: [0, -10, 0, 8, 0],
-    rotateRange: [0, -5, 0, 4, 0],
-    scale: 0.95,
-    zIndex: 20,
-    badgeColor: '#FACC15',
   },
-  // 3. Red Velvet & Strawberry Cupcake (Mid Left)
+  // 3. Strawberry Pastry (Mid-Left)
   {
     id: 3,
     img: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=85',
-    alt: 'Red Velvet Gourmet Cake',
-    name: 'Red Velvet Pastry',
+    alt: 'Fresh Strawberry Fruit Pastry',
+    name: 'Fruit Pastry',
     size: 110,
-    top: '48%',
-    left: '2%',
-    floatDuration: 5.8,
+    top: '50%',
+    left: '6%',
+    color: '#38BDF8',
+    driftX: [0, 22, -14, 18, 0],
+    driftY: [0, -16, 22, -12, 0],
+    duration: 6.6,
     delay: 0.5,
-    driftY: [0, -14, 0, 14, 0],
-    driftX: [0, 12, 0, -6, 0],
-    rotateRange: [0, 6, 0, -4, 0],
-    scale: 0.9,
-    zIndex: 15,
-    badgeColor: '#38BDF8',
   },
-  // 4. Glazed Doughnut with Sprinkles (Mid Right)
+  // 4. Glazed Artisan Donut (Mid-Right)
   {
     id: 4,
     img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&q=85',
-    alt: 'Pink Frosted Glazed Doughnut',
-    name: 'Glazed Doughnut',
+    alt: 'Glazed Berry Artisan Donuts',
+    name: 'Glazed Donut',
     size: 115,
-    top: '52%',
-    right: '3%',
-    floatDuration: 6.5,
-    delay: 0.2,
-    driftY: [0, 18, 0, -16, 0],
-    driftX: [0, -8, 0, 10, 0],
-    rotateRange: [0, -6, 0, 5, 0],
-    scale: 0.92,
-    zIndex: 15,
-    badgeColor: '#EC4899',
+    top: '48%',
+    right: '5%',
+    color: '#EC4899',
+    driftX: [0, -20, 15, -22, 0],
+    driftY: [0, 18, -20, 15, 0],
+    duration: 6.0,
+    delay: 0.4,
   },
-  // 5. Traditional Indian Gulab Jamun & Sweets Bowl (Bottom Left)
+  // 5. Classic Vanilla Cupcake (Bottom-Left)
   {
     id: 5,
-    img: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=500&q=85',
-    alt: 'Fresh MFC Traditional Sweets',
-    name: 'Special Sweets',
-    size: 110,
-    top: '74%',
-    left: '6%',
-    floatDuration: 6.0,
+    img: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=500&q=85',
+    alt: 'Festive Gourmet Cupcakes',
+    name: 'Gourmet Cupcake',
+    size: 100,
+    top: '78%',
+    left: '8%',
+    color: '#FACC15',
+    driftX: [0, 14, -18, 12, 0],
+    driftY: [0, -18, 14, -16, 0],
+    duration: 5.5,
     delay: 0.6,
-    driftY: [0, -15, 0, 12, 0],
-    driftX: [0, 6, 0, -8, 0],
-    rotateRange: [0, 4, 0, -4, 0],
-    scale: 0.88,
-    zIndex: 18,
-    badgeColor: '#FACC15',
   },
-  // 6. Strawberry Cheesecake Slice (Bottom Right)
+  // 6. French Macarons (Bottom-Right)
   {
     id: 6,
-    img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=85',
-    alt: 'Delicious Berry Cheesecake Slice',
-    name: 'Fresh Cheesecake',
-    size: 120,
-    top: '72%',
-    right: '6%',
-    floatDuration: 5.6,
-    delay: 0.4,
-    driftY: [0, 14, 0, -15, 0],
-    driftX: [0, -10, 0, 6, 0],
-    rotateRange: [0, -4, 0, 6, 0],
-    scale: 0.92,
-    zIndex: 18,
-    badgeColor: '#38BDF8',
+    img: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=500&q=85',
+    alt: 'Rainbow French Macarons',
+    name: 'Rainbow Macarons',
+    size: 105,
+    top: '76%',
+    right: '8%',
+    color: '#38BDF8',
+    driftX: [0, -14, 18, -12, 0],
+    driftY: [0, 16, -14, 20, 0],
+    duration: 6.4,
+    delay: 0.7,
   },
 ]
 
-export const FlyingBakeryBackground = () => {
+const FlyingBakeryBackground = () => {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-10">
       {bakeryElements.map((item) => (
         <motion.div
           key={item.id}
-          className="absolute hidden md:block select-none"
+          className="absolute hidden sm:flex flex-col items-center group cursor-pointer pointer-events-auto"
           style={{
             top: item.top,
             left: item.left,
             right: item.right,
-            zIndex: item.zIndex,
-            filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.55)) drop-shadow(0 5px 12px rgba(236,72,153,0.3))',
           }}
           initial={{
             opacity: 0,
-            scale: item.scale * 0.4,
+            scale: 0.4,
             y: item.id % 2 === 0 ? 80 : -80,
           }}
           animate={{
-            opacity: 1,
-            scale: item.scale,
-            y: item.driftY,
+            opacity: [0, 1, 1],
+            scale: [0.4, 1, 0.98, 1],
             x: item.driftX,
-            rotate: item.rotateRange,
+            y: item.driftY,
           }}
           transition={{
-            opacity: { duration: 0.9, delay: item.delay },
-            scale: { type: 'spring', stiffness: 220, damping: 20, delay: item.delay },
-            y: { duration: item.floatDuration, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
-            x: { duration: item.floatDuration * 1.1, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
-            rotate: { duration: item.floatDuration * 1.3, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
+            opacity: { duration: 0.8, delay: item.delay },
+            scale: { duration: 0.8, delay: item.delay, ease: 'easeOut' },
+            x: { duration: item.duration, repeat: Infinity, ease: 'easeInOut' },
+            y: { duration: item.duration, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          whileHover={{
+            scale: 1.15,
+            transition: { duration: 0.25, ease: 'easeOut' },
           }}
         >
-          {/* Circular Glowing Bakery Float Disc */}
-          <div className="relative group">
-            {/* Ambient Tri-Color Glow Ring */}
-            <div
-              className="absolute -inset-2 rounded-full opacity-60 blur-md pointer-events-none"
-              style={{
-                background: `radial-gradient(circle, ${item.badgeColor}88 0%, transparent 70%)`,
-              }}
+          {/* Glowing Aura Ring */}
+          <div
+            className="rounded-full p-1.5 backdrop-blur-md transition-all duration-300"
+            style={{
+              width: item.size,
+              height: item.size,
+              border: `2.5px solid ${item.color}`,
+              background: 'rgba(15, 23, 42, 0.88)',
+              boxShadow: `0 0 25px ${item.color}77, 0 10px 30px rgba(0,0,0,0.6)`,
+            }}
+          >
+            <img
+              src={item.img}
+              alt={item.alt}
+              className="w-full h-full object-cover rounded-full"
+              loading="lazy"
             />
+          </div>
 
-            {/* Cake / Bakery Image Container */}
-            <div
-              className="relative rounded-full overflow-hidden p-1 shadow-2xl backdrop-blur-sm"
-              style={{
-                width: item.size,
-                height: item.size,
-                border: `2.5px solid ${item.badgeColor}`,
-                background: 'rgba(15, 23, 42, 0.75)',
-              }}
-            >
-              <img
-                src={item.img}
-                alt={item.alt}
-                className="w-full h-full object-cover rounded-full"
-                loading="lazy"
-              />
-            </div>
-
-            {/* Cute Mini Badge Floating Below */}
-            <div
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-poppins font-black whitespace-nowrap shadow-lg uppercase tracking-wider"
-              style={{
-                backgroundColor: item.badgeColor,
-                color: item.badgeColor === '#FACC15' ? '#0F172A' : '#FFFFFF',
-                boxShadow: `0 0 12px ${item.badgeColor}99`,
-              }}
-            >
-              {item.name}
-            </div>
+          {/* Bakery Tag Pill */}
+          <div
+            className="mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-poppins font-black uppercase tracking-wider shadow-lg flex items-center gap-1"
+            style={{
+              backgroundColor: item.color,
+              color: item.color === '#FACC15' ? '#0F172A' : '#FFFFFF',
+              boxShadow: `0 0 12px ${item.color}88`,
+            }}
+          >
+            <span>{item.name}</span>
           </div>
         </motion.div>
       ))}
-
-      {/* Mobile Subtle Floating Treats (Only 2 Corner items for mobile so it never crowds or overflows) */}
-      <motion.div
-        className="absolute md:hidden top-6 left-3 w-16 h-16 rounded-full overflow-hidden p-0.5 border-2 border-pink-500 shadow-xl"
-        style={{ background: 'rgba(15,23,42,0.8)' }}
-        animate={{ y: [0, -8, 0], rotate: [0, 4, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <img
-          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&q=80"
-          alt="Cake"
-          className="w-full h-full object-cover rounded-full"
-        />
-      </motion.div>
-
-      <motion.div
-        className="absolute md:hidden top-8 right-3 w-16 h-16 rounded-full overflow-hidden p-0.5 border-2 border-yellow-400 shadow-xl"
-        style={{ background: 'rgba(15,23,42,0.8)' }}
-        animate={{ y: [0, 8, 0], rotate: [0, -4, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-      >
-        <img
-          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80"
-          alt="Pastry"
-          className="w-full h-full object-cover rounded-full"
-        />
-      </motion.div>
     </div>
   )
 }
