@@ -13,18 +13,18 @@ import { galleryImages } from '../data/gallery'
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-50">
 
-    {/* ── Bakery background — bright, clean, clearly visible fresh pastries and cakes ── */}
+    {/* ── Bakery background — vivid bakery display, clearly visible ── */}
     <div className="absolute inset-0 z-0">
       <img
-        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&q=95"
-        alt="MFC fresh artisanal bakery and cakes display"
+        src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1920&q=90"
+        alt="MFC bakery display with fresh pastries and cakes"
         className="w-full h-full object-cover object-center"
       />
-      {/* Light, clean overlay so fresh bakery food is clearly visible while text & logo remain readable */}
+      {/* Light overlay — just enough for text readability, bakery food clearly visible */}
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.88) 60%, rgba(248,250,252,0.96) 100%)',
+          background: 'linear-gradient(to bottom, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 50%, rgba(248,250,252,0.55) 100%)',
         }}
       />
     </div>
@@ -49,13 +49,13 @@ const HeroSection = () => (
       </div>
 
       {/* HEADLINE */}
-      <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mt-3 mb-3 max-w-2xl drop-shadow-sm">
+      <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mt-3 mb-3 max-w-2xl" style={{ textShadow: '0 1px 8px rgba(255,255,255,0.8)' }}>
         The Authentic Multi-Cuisine Dining &amp;{' '}
         <span className="text-gradient-brand">Bakery Experience</span>
       </h1>
 
       {/* DESCRIPTION */}
-      <p className="text-slate-700 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto font-medium">
+      <p className="text-slate-800 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto font-medium" style={{ textShadow: '0 1px 6px rgba(255,255,255,0.7)' }}>
         Biryanis, starters, Indo-Chinese, North Indian, Pizza, Burgers —
         plus our legendary live bakery and traditional sweets counter since 1996.
       </p>

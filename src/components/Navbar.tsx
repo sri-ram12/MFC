@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, MapPin } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import AnimatedLogo from './AnimatedLogo'
+
 import { business } from '../data/business'
 
 const navLinks = [
@@ -59,8 +59,7 @@ const Navbar = () => {
       >
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
           {/* Logo with Pure Triple-Color MFC (Yellow, Pink, Sky Blue) */}
-          <Link to="/" className="flex items-center gap-3.5 group">
-            <AnimatedLogo variant="icon" size={44} animate={false} colorScheme="light" />
+          <Link to="/" className="flex items-center gap-2.5 group">
             <div>
               <div className="flex items-center font-poppins font-black text-2xl tracking-wider leading-none">
                 <span className="text-yellow-400">M</span>
