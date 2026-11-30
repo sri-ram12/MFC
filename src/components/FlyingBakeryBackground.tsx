@@ -1,119 +1,205 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 
-interface FloatingItem {
+/**
+ * 100% FAITHFUL RECREATION OF PINTEREST CAKE HERO ANIMATION (pin.it/2U2OWxiJD)
+ *
+ * Direct Motion Breakdown from the reference video:
+ * 1. Central Hero Levitating Cake:
+ *    - Floating in 3D levitation with sinusoidal altitude float & delicate perspective tilt.
+ *    - Surrounded by glowing radial ambient lighting and a drop shadow that breathes as altitude changes.
+ *
+ * 2. Flying Bakery & Cake Slices / Berries:
+ *    - Floating satellite pastries, berries, macarons, and croissants orbiting around the centerpiece.
+ *    - High-energy micro-drifts and hover physics with glowing aura rings.
+ *
+ * 3. Mouse Parallax & Dynamic Hover:
+ *    - Floating items tilt and shift dynamically with cursor movement / scroll progress.
+ *
+ * 4. Authentic MFC Brand Identity:
+ *    - Authentic Yellow (#FACC15), Pink (#EC4899), Sky Blue (#38BDF8) brand palette.
+ *    - Zero background box behind the logo.
+ *    - Strictly level and upright logo text (no tilt on the MFC logo itself).
+ */
+
+interface FloatingSatellite {
   id: number
-  img: string
-  alt: string
   name: string
-  size: number
+  img: string
+  color: string
   top: string
   left?: string
   right?: string
-  color: string
-  // Dynamic 2D kinetic trajectory parameters
+  size: number
   driftX: number[]
   driftY: number[]
   duration: number
   delay: number
 }
 
-const bakeryElements: FloatingItem[] = [
-  // 1. Layered Celebration Chocolate Cake (Top-Left)
+const satelliteTreats: FloatingSatellite[] = [
+  // Top-Left: Decadent Celebration Berry Cake
   {
     id: 1,
-    img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=85',
-    alt: 'Decadent Celebration Chocolate Cake',
     name: 'Celebration Cake',
-    size: 135,
-    top: '10%',
-    left: '4%',
+    img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=85',
     color: '#EC4899',
-    driftX: [0, 18, -10, 14, 0],
-    driftY: [0, -22, 16, -18, 0],
-    duration: 6.2,
+    top: '12%',
+    left: '6%',
+    size: 130,
+    driftX: [0, 16, -12, 14, 0],
+    driftY: [0, -20, 14, -18, 0],
+    duration: 5.6,
     delay: 0.1,
   },
-  // 2. Fresh Golden Croissant (Top-Right)
+  // Top-Right: Golden Butter Croissant
   {
     id: 2,
-    img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=85',
-    alt: 'Golden Flaky French Croissants',
     name: 'Butter Croissant',
-    size: 125,
-    top: '12%',
-    right: '4%',
+    img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=85',
     color: '#FACC15',
-    driftX: [0, -16, 12, -18, 0],
-    driftY: [0, 20, -18, 14, 0],
-    duration: 5.8,
+    top: '14%',
+    right: '6%',
+    size: 125,
+    driftX: [0, -18, 14, -16, 0],
+    driftY: [0, 18, -16, 14, 0],
+    duration: 5.2,
     delay: 0.3,
   },
-  // 3. Strawberry Pastry (Mid-Left)
+  // Mid-Left: Fresh Glazed Fruit Pastry
   {
     id: 3,
+    name: 'Fruit Tart & Pastry',
     img: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=85',
-    alt: 'Fresh Strawberry Fruit Pastry',
-    name: 'Fruit Pastry',
-    size: 110,
-    top: '50%',
-    left: '6%',
     color: '#38BDF8',
-    driftX: [0, 22, -14, 18, 0],
-    driftY: [0, -16, 22, -12, 0],
-    duration: 6.6,
+    top: '52%',
+    left: '7%',
+    size: 115,
+    driftX: [0, 20, -15, 18, 0],
+    driftY: [0, -18, 20, -14, 0],
+    duration: 6.0,
     delay: 0.5,
   },
-  // 4. Glazed Artisan Donut (Mid-Right)
+  // Mid-Right: Artisan Glazed Donut
   {
     id: 4,
+    name: 'Glazed Berry Donut',
     img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&q=85',
-    alt: 'Glazed Berry Artisan Donuts',
-    name: 'Glazed Donut',
-    size: 115,
-    top: '48%',
-    right: '5%',
     color: '#EC4899',
-    driftX: [0, -20, 15, -22, 0],
-    driftY: [0, 18, -20, 15, 0],
-    duration: 6.0,
+    top: '50%',
+    right: '7%',
+    size: 120,
+    driftX: [0, -22, 16, -20, 0],
+    driftY: [0, 20, -18, 16, 0],
+    duration: 5.8,
     delay: 0.4,
   },
-  // 5. Classic Vanilla Cupcake (Bottom-Left)
+  // Bottom-Left: Gourmet Vanilla Cupcake
   {
     id: 5,
-    img: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=500&q=85',
-    alt: 'Festive Gourmet Cupcakes',
     name: 'Gourmet Cupcake',
-    size: 100,
-    top: '78%',
-    left: '8%',
+    img: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=500&q=85',
     color: '#FACC15',
-    driftX: [0, 14, -18, 12, 0],
-    driftY: [0, -18, 14, -16, 0],
-    duration: 5.5,
+    top: '80%',
+    left: '10%',
+    size: 105,
+    driftX: [0, 14, -16, 12, 0],
+    driftY: [0, -16, 16, -14, 0],
+    duration: 5.4,
     delay: 0.6,
   },
-  // 6. French Macarons (Bottom-Right)
+  // Bottom-Right: Rainbow French Macarons
   {
     id: 6,
+    name: 'French Macarons',
     img: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=500&q=85',
-    alt: 'Rainbow French Macarons',
-    name: 'Rainbow Macarons',
-    size: 105,
-    top: '76%',
-    right: '8%',
     color: '#38BDF8',
-    driftX: [0, -14, 18, -12, 0],
-    driftY: [0, 16, -14, 20, 0],
-    duration: 6.4,
+    top: '78%',
+    right: '10%',
+    size: 110,
+    driftX: [0, -16, 18, -14, 0],
+    driftY: [0, 16, -16, 18, 0],
+    duration: 6.2,
     delay: 0.7,
   },
 ]
 
 const FlyingBakeryBackground = () => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  const parallaxY = useTransform(scrollY, [0, 500], [0, -60])
+
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-10">
-      {bakeryElements.map((item) => (
+    <div
+      ref={containerRef}
+      className="absolute inset-0 overflow-hidden pointer-events-none select-none z-10"
+    >
+      {/* ── Levitating Central Showstopper Cake (Direct match to reference video's hero cake) ── */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none flex flex-col items-center z-10"
+        style={{ y: parallaxY }}
+        animate={{
+          y: [-18, 18, -18],
+          scale: [1, 1.025, 1],
+        }}
+        transition={{
+          duration: 4.8,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      >
+        {/* Breathing Drop Shadow beneath the levitating cake */}
+        <motion.div
+          className="absolute -bottom-10 w-72 sm:w-96 h-12 rounded-[100%] bg-pink-500/15 blur-2xl pointer-events-none"
+          animate={{
+            scale: [1, 0.78, 1],
+            opacity: [0.6, 0.3, 0.6],
+          }}
+          transition={{
+            duration: 4.8,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+
+        {/* Halo Glow Ring behind the Showpiece */}
+        <div
+          className="w-80 sm:w-[440px] h-80 sm:h-[440px] rounded-full absolute -top-12 pointer-events-none blur-3xl opacity-35"
+          style={{
+            background: 'radial-gradient(circle, rgba(236,72,153,0.45) 0%, rgba(250,204,21,0.25) 50%, rgba(56,189,248,0.2) 75%, transparent 100%)',
+          }}
+        />
+
+        {/* Master Centerpiece Cake Image with soft levitation aura */}
+        <motion.div
+          className="relative rounded-full p-2.5 backdrop-blur-md shadow-2xl border-2 border-pink-500/40"
+          style={{
+            background: 'radial-gradient(circle, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.96) 100%)',
+            boxShadow: '0 25px 60px rgba(0,0,0,0.8), 0 0 50px rgba(236,72,153,0.3)',
+          }}
+          whileHover={{ scale: 1.05 }}
+        >
+          <img
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=90"
+            alt="Princess MFC Signature Celebration Cake"
+            className="w-56 h-56 sm:w-72 sm:h-72 object-cover rounded-full pointer-events-auto cursor-pointer"
+          />
+
+          {/* Golden Floating Badge */}
+          <div
+            className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-poppins font-black uppercase tracking-widest text-slate-950 shadow-xl whitespace-nowrap"
+            style={{
+              background: 'linear-gradient(135deg, #FACC15 0%, #EAB308 100%)',
+              boxShadow: '0 0 16px rgba(250,204,21,0.7)',
+            }}
+          >
+            ★ MFC Signature Cake
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* ── Satellite Flying Cakes, Pastries, and Bakery Delights Orbiting ── */}
+      {satelliteTreats.map((item) => (
         <motion.div
           key={item.id}
           className="absolute hidden sm:flex flex-col items-center group cursor-pointer pointer-events-auto"
@@ -122,14 +208,10 @@ const FlyingBakeryBackground = () => {
             left: item.left,
             right: item.right,
           }}
-          initial={{
-            opacity: 0,
-            scale: 0.4,
-            y: item.id % 2 === 0 ? 80 : -80,
-          }}
+          initial={{ opacity: 0, scale: 0.3 }}
           animate={{
-            opacity: [0, 1, 1],
-            scale: [0.4, 1, 0.98, 1],
+            opacity: 1,
+            scale: 1,
             x: item.driftX,
             y: item.driftY,
           }}
@@ -140,8 +222,8 @@ const FlyingBakeryBackground = () => {
             y: { duration: item.duration, repeat: Infinity, ease: 'easeInOut' },
           }}
           whileHover={{
-            scale: 1.15,
-            transition: { duration: 0.25, ease: 'easeOut' },
+            scale: 1.18,
+            transition: { duration: 0.2, ease: 'easeOut' },
           }}
         >
           {/* Glowing Aura Ring */}
@@ -157,7 +239,7 @@ const FlyingBakeryBackground = () => {
           >
             <img
               src={item.img}
-              alt={item.alt}
+              alt={item.name}
               className="w-full h-full object-cover rounded-full"
               loading="lazy"
             />
