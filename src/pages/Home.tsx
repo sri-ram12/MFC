@@ -11,29 +11,24 @@ import { galleryImages } from '../data/gallery'
 
 // ─── Hero Section ─────────────────────────────────────────────
 const HeroSection = () => (
-  <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-50">
+  <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Bakery background — vivid bakery display, clearly visible ── */}
-    <div className="absolute inset-0 z-0">
-      <img
-        src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1920&q=90"
-        alt="MFC bakery display with fresh pastries and cakes"
-        className="w-full h-full object-cover object-center"
-      />
-      {/* Light overlay — just enough for text readability, bakery food clearly visible */}
+    {/* ── Original dark ambient glow accents ── */}
+    <div className="absolute inset-0 z-0 pointer-events-none">
+      <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip" />
       <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 50%, rgba(248,250,252,0.55) 100%)',
-        }}
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-30"
+        style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.4) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-25"
+        style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.4) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-1/4 left-1/2 w-80 h-80 rounded-full blur-3xl opacity-20"
+        style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.4) 0%, transparent 70%)' }}
       />
     </div>
-
-    {/* Subtle brand ambient accents */}
-    <div
-      className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-40"
-      style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.3) 0%, rgba(236,72,153,0.2) 60%, transparent 80%)' }}
-    />
 
     {/* ── CONTENT: Centered Hero with Static Level Logo as the Main Attraction ── */}
     <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16 text-center flex flex-col items-center">
@@ -49,13 +44,13 @@ const HeroSection = () => (
       </div>
 
       {/* HEADLINE */}
-      <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mt-3 mb-3 max-w-2xl" style={{ textShadow: '0 1px 8px rgba(255,255,255,0.8)' }}>
+      <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight mt-3 mb-3 max-w-2xl drop-shadow-sm">
         The Authentic Multi-Cuisine Dining &amp;{' '}
         <span className="text-gradient-brand">Bakery Experience</span>
       </h1>
 
       {/* DESCRIPTION */}
-      <p className="text-slate-800 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto font-medium" style={{ textShadow: '0 1px 6px rgba(255,255,255,0.7)' }}>
+      <p className="text-slate-300 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto font-medium">
         Biryanis, starters, Indo-Chinese, North Indian, Pizza, Burgers —
         plus our legendary live bakery and traditional sweets counter since 1996.
       </p>
