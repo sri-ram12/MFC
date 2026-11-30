@@ -10,13 +10,13 @@ interface AnimatedLogoProps {
 
 /**
  * MFC Kinetic Motional Typography:
- * Inspired by reference kinetic typography motion design (@motiondesigners.2d):
- * - Snappy vertical motion-blur spring snap & lock
- * - Bold, extra-thick letterforms (font-black, 900 weight)
+ * - NO ROTATION / NO TILT / 100% Straight Upright Typography
+ * - Bold, extra-thick letterforms (900 weight)
  * - Bright, punchy brand tri-colors:
  *   🟡 M : Radiant Sunburst Yellow (#FACC15)
- *   🩷 F : Punchy Ultra Pink (#EC4899 / #F43F5E)
+ *   🩷 F : Punchy Ultra Pink (#EC4899)
  *   🔵 C : Vibrant Electric Sky Blue (#38BDF8)
+ * - Kinetic vertical stretch-and-snap entry
  */
 const AnimatedLogo = ({
   size = 180,
@@ -65,12 +65,11 @@ const AnimatedLogo = ({
     )
   }
 
-  // ─── FULL HIGH-IMPACT KINETIC MOTIONAL LOGO (REFERENCE AFTER-EFFECTS STYLE) ───
-
+  // ─── FULL KINETIC TYPOGRAPHY CENTERPIECE (STRICTLY NO TILT / NO ROTATION) ───
   return (
     <div className={`relative flex flex-col items-center justify-center select-none ${className}`}>
 
-      {/* Radiant Atmospheric Aura */}
+      {/* Atmospheric Radial Halo (NO ROTATION) */}
       <div
         className="absolute rounded-full pointer-events-none"
         style={{
@@ -79,7 +78,7 @@ const AnimatedLogo = ({
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(ellipse at center, rgba(236,72,153,0.3) 0%, rgba(250,204,21,0.22) 40%, rgba(56,189,248,0.2) 70%, transparent 85%)',
+          background: 'radial-gradient(ellipse at center, rgba(236,72,153,0.32) 0%, rgba(250,204,21,0.22) 40%, rgba(56,189,248,0.2) 70%, transparent 85%)',
           filter: 'blur(36px)',
         }}
       />
@@ -102,7 +101,7 @@ const AnimatedLogo = ({
         ))}
       </div>
 
-      {/* ── BOLD, THICK, BRIGHT M - F - C KINETIC GRAPHIC LETTERS ── */}
+      {/* ── BOLD, THICK, BRIGHT M - F - C KINETIC GRAPHIC LETTERS (NO TILT / 100% LEVEL) ── */}
       <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3 leading-none my-1">
 
         {/* M Letter (Bright Sunburst Yellow, Ultra-Thick) */}
@@ -132,6 +131,7 @@ const AnimatedLogo = ({
             textShadow: '0 0 24px rgba(250,204,21,0.8), 0 4px 18px rgba(250,204,21,0.4)',
             letterSpacing: '-0.02em',
             display: 'inline-block',
+            transform: 'none', // Strictly no tilt
           }}
         >
           M
@@ -164,6 +164,7 @@ const AnimatedLogo = ({
             textShadow: '0 0 24px rgba(236,72,153,0.8), 0 4px 18px rgba(236,72,153,0.4)',
             letterSpacing: '-0.02em',
             display: 'inline-block',
+            transform: 'none', // Strictly no tilt
           }}
         >
           F
@@ -196,6 +197,7 @@ const AnimatedLogo = ({
             textShadow: '0 0 24px rgba(56,189,248,0.8), 0 4px 18px rgba(56,189,248,0.4)',
             letterSpacing: '-0.02em',
             display: 'inline-block',
+            transform: 'none', // Strictly no tilt
           }}
         >
           C
@@ -228,6 +230,7 @@ const AnimatedLogo = ({
           textShadow: '0 0 16px rgba(250,204,21,0.65)',
           textTransform: 'uppercase',
           marginTop: 4,
+          transform: 'none', // Strictly no tilt
         }}
       >
         MANIKANTA
@@ -239,6 +242,7 @@ const AnimatedLogo = ({
         style={{
           background: 'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
           boxShadow: '0 0 20px rgba(236,72,153,0.7), 0 0 35px rgba(236,72,153,0.3)',
+          transform: 'none', // Strictly no tilt
         }}
         initial={doAnimate ? { scaleX: 0, opacity: 0 } : {}}
         animate={
