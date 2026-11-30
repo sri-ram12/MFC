@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BrandIntro from './components/BrandIntro'
 import { FloatingWhatsApp } from './components/WhatsAppButton'
+import MobileQuickAccess from './components/MobileQuickAccess'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
 import Gallery from './pages/Gallery'
@@ -48,11 +49,12 @@ function App() {
       <ScrollManager />
       <div className="min-h-screen flex flex-col bg-stone-50 overflow-x-hidden w-full max-w-[100vw]">
         <Navbar />
-        <div className="flex-1">
+        <div className="flex-1 pb-16 lg:pb-0">
           <AppRoutes />
         </div>
         <Footer />
         <FloatingWhatsApp />
+        <MobileQuickAccess />
       </div>
     </BrowserRouter>
   )
