@@ -5,7 +5,6 @@ import ScrollReveal from '../components/ScrollReveal'
 import AnimatedLogo from '../components/AnimatedLogo'
 import WhatsAppButton from '../components/WhatsAppButton'
 import FoodCard from '../components/FoodCard'
-import FlyingBakeryBackground from '../components/FlyingBakeryBackground'
 import { business } from '../data/business'
 import { categories } from '../data/categories'
 import { getPopularItems } from '../data/menu'
@@ -29,9 +28,6 @@ const HeroSection = () => (
       <div className="absolute inset-0"
         style={{ background: 'linear-gradient(to top, rgba(15,23,42,0.9) 0%, transparent 40%)' }} />
     </div>
-
-    {/* Dynamic Flying / Floating Cakes and Bakery Treats in 3D Motion */}
-    <FlyingBakeryBackground />
 
     {/* Tri-color ambient glows centered around the logo */}
     <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl pointer-events-none"

@@ -33,49 +33,6 @@ const SESSION_KEY = 'mfc_intro_seen'
  *    - Final high-stiffness spring lockup into the supreme upright, thick, bright MFC logo!
  */
 
-const introBakeryTreats = [
-  {
-    name: 'Celebration Cake',
-    img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=85',
-    color: '#EC4899',
-    start: { x: -260, y: -180, scale: 0.2, opacity: 0 },
-    scene2: { x: -160, y: -90, scale: 0.95, opacity: 1 },
-    scene3: { x: -140, y: -120, scale: 1.05, opacity: 1 },
-    scene4: { x: -280, y: -200, scale: 0.2, opacity: 0 },
-    size: 88,
-  },
-  {
-    name: 'Butter Croissant',
-    img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=85',
-    color: '#FACC15',
-    start: { x: 260, y: -180, scale: 0.2, opacity: 0 },
-    scene2: { x: 160, y: -90, scale: 0.95, opacity: 1 },
-    scene3: { x: 140, y: -120, scale: 1.05, opacity: 1 },
-    scene4: { x: 280, y: -200, scale: 0.2, opacity: 0 },
-    size: 84,
-  },
-  {
-    name: 'Fruit Pastry',
-    img: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=85',
-    color: '#38BDF8',
-    start: { x: -260, y: 180, scale: 0.2, opacity: 0 },
-    scene2: { x: -160, y: 100, scale: 0.95, opacity: 1 },
-    scene3: { x: -140, y: 120, scale: 1.05, opacity: 1 },
-    scene4: { x: -280, y: 220, scale: 0.2, opacity: 0 },
-    size: 84,
-  },
-  {
-    name: 'Glazed Donut',
-    img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=85',
-    color: '#EC4899',
-    start: { x: 260, y: 180, scale: 0.2, opacity: 0 },
-    scene2: { x: 160, y: 100, scale: 0.95, opacity: 1 },
-    scene3: { x: 140, y: 120, scale: 1.05, opacity: 1 },
-    scene4: { x: 280, y: 220, scale: 0.2, opacity: 0 },
-    size: 80,
-  },
-]
-
 const BrandIntro = () => {
   const shouldReduceMotion = useReducedMotion()
   const [visible, setVisible] = useState(() => {
@@ -162,53 +119,7 @@ const BrandIntro = () => {
             />
           </div>
 
-          {/* ── Dynamic Flying Bakery Treats (Choreographed to Scene 2 & 3) ── */}
-          <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
-            {introBakeryTreats.map((treat) => (
-              <motion.div
-                key={treat.name}
-                className="absolute flex flex-col items-center"
-                initial={treat.start}
-                animate={
-                  scene === 1
-                    ? treat.start
-                    : scene === 2
-                    ? treat.scene2
-                    : scene === 3
-                    ? treat.scene3
-                    : treat.scene4
-                }
-                transition={{
-                  type: 'spring',
-                  stiffness: 420,
-                  damping: 24,
-                  mass: 0.8,
-                }}
-              >
-                <div
-                  className="rounded-full overflow-hidden p-1 shadow-2xl backdrop-blur-md"
-                  style={{
-                    width: treat.size,
-                    height: treat.size,
-                    border: `2.5px solid ${treat.color}`,
-                    background: 'rgba(15, 23, 42, 0.92)',
-                    boxShadow: `0 0 24px ${treat.color}99`,
-                  }}
-                >
-                  <img src={treat.img} alt={treat.name} className="w-full h-full object-cover rounded-full" />
-                </div>
-                <span
-                  className="mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-poppins font-black uppercase tracking-wider shadow-lg"
-                  style={{
-                    backgroundColor: treat.color,
-                    color: treat.color === '#FACC15' ? '#0F172A' : '#FFFFFF',
-                  }}
-                >
-                  {treat.name}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+          {/* ── Dynamic Flying Bakery Treats Removed ── */}
 
           {/* ── KINETIC TYPOGRAPHY MAIN STAGE ── */}
           <div className="relative z-10 flex flex-col items-center justify-center min-h-[360px] max-w-xl w-full">
