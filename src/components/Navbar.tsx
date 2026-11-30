@@ -33,15 +33,15 @@ const Navbar = () => {
   return (
     <>
       {/* Triple-Color Announcement Bar */}
-      <div className="bg-slate-950 border-b border-slate-800 text-slate-200 text-center py-2 px-4 text-xs font-semibold tracking-wide shadow-md">
+      <div className="bg-slate-900 border-b border-slate-800 text-slate-200 text-center py-2 px-4 text-xs font-semibold tracking-wide shadow-sm">
         <span className="font-poppins flex items-center justify-center flex-wrap gap-2 sm:gap-4">
           <span className="flex items-center gap-1.5 text-yellow-300">
             <span className="w-2 h-2 rounded-full bg-yellow-400" />
-            📞 {business.phone.primary}
+            Manikanta Food Court &amp; Live Bakery
           </span>
           <span className="text-slate-600">|</span>
-          <span className="flex items-center gap-1 text-sky-300 font-bold">
-            ⏰ Open Daily · Closes 10:30 PM
+          <span className="text-pink-300 font-bold">
+            Thagarapuvalasa · Est. 1996
           </span>
         </span>
       </div>
