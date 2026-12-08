@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, ChevronRight, Star, Clock, ArrowRight, MessageCircle } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
@@ -10,70 +11,69 @@ import { useStore } from '../context/StoreContext'
 import { business } from '../data/business'
 import { categories } from '../data/categories'
 
-const FALLING_FOOD_PARTICLES = [
-  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
-  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
-  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
-].map((item, i) => ({
-  id: i,
-  item,
-  left: `${(i * 41 + 3) % 95}%`,
-  size: 16 + (i % 4) * 4,
-  duration: 8 + (i % 6) * 2.1,
-  delay: (i % 8) * -1.5,
-  drift: (i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 10),
-  spin: (i % 2 === 0 ? 1 : -1) * (15 + (i % 3) * 12),
-}))
+const HERO_WALLPAPERS = [
+  {
+    src: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1920&q=90',
+    alt: 'Fresh bakery pastries and croissants at MFC',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1920&q=90',
+    alt: 'MFC bakery display with fresh cakes and pastries',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=1920&q=90',
+    alt: 'Delicious MFC celebration cakes and desserts',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1920&q=90',
+    alt: 'Artisan cakes and sweet pastries at MFC',
+  },
+]
 
 // ─── Hero Section ─────────────────────────────────────────────
-const HeroSection = () => (
+const HeroSection = () => {
+  const [wallpaperIdx, setWallpaperIdx] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setWallpaperIdx((prev) => (prev + 1) % HERO_WALLPAPERS.length)
+    }, 6000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const currentBg = HERO_WALLPAPERS[wallpaperIdx]
+
+  return (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Single Bakery Background + Live Falling Food Item Particles ── */}
+    {/* ── Live Bakery Wallpaper (Smooth Ken Burns Pan/Zoom + Crossfade) ── */}
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
-      <img
-        src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1920&q=90"
-        alt="Fresh bakery pastries and croissants at MFC"
-        className="w-full h-full object-cover object-center"
-      />
-      {/* Clean light-tinted overlay so bakery food is crisp and front logo/text stay readable */}
+      <AnimatePresence mode="sync">
+        <motion.img
+          key={currentBg.src}
+          src={currentBg.src}
+          alt={currentBg.alt}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          initial={{ opacity: 0, scale: 1.0, x: '-1%', y: '0%' }}
+          animate={{ opacity: 1, scale: 1.1, x: '1%', y: '-1%' }}
+          exit={{ opacity: 0 }}
+          transition={{
+            opacity: { duration: 1.4, ease: 'easeInOut' },
+            scale: { duration: 7.5, ease: 'linear' },
+            x: { duration: 7.5, ease: 'linear' },
+            y: { duration: 7.5, ease: 'linear' },
+          }}
+        />
+      </AnimatePresence>
+      {/* Clean light-tinted overlay (no blur) so bakery food is crisp and front logo/text stay readable */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 z-10"
         style={{
           background:
             'linear-gradient(to bottom, rgba(15,23,42,0.42) 0%, rgba(15,23,42,0.52) 55%, rgba(15,23,42,0.65) 100%)',
         }}
       />
-
-      {/* Live falling food item particles only */}
-      {FALLING_FOOD_PARTICLES.map((p) => (
-        <motion.span
-          key={p.id}
-          aria-hidden="true"
-          className="absolute select-none pointer-events-none leading-none"
-          style={{
-            left: p.left,
-            top: '-8%',
-            fontSize: p.size,
-            filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.45))',
-          }}
-          animate={{
-            y: ['0vh', '108vh'],
-            x: [0, p.drift, 0],
-            rotate: [0, p.spin, -p.spin * 0.5, 0],
-            opacity: [0, 0.85, 0.85, 0],
-          }}
-          transition={{
-            duration: p.duration,
-            delay: p.delay,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        >
-          {p.item}
-        </motion.span>
-      ))}
     </div>
 
     {/* ── CONTENT: Centered Hero with Static Level Logo as the Main Attraction ── */}
@@ -105,7 +105,8 @@ const HeroSection = () => (
       </div>
     </div>
   </section>
-)
+  )
+}
 
 // ─── Brand Introduction ─────────────────────────────────────
 const BrandIntroSection = () => (
