@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, ChevronRight, Star, Clock, ArrowRight, MessageCircle } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
@@ -14,47 +13,21 @@ import { categories } from '../data/categories'
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Straight Vertical Black Lines & Slides behind MFC Text ── */}
+    {/* ── Delicious Cakes & Sweets Full-Bleed Background ── */}
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
-
-      {/* Dense vertical sliding black/dark columns with crisp straight vertical lines */}
-      <div className="absolute inset-0 grid grid-cols-16 sm:grid-cols-24">
-        {Array.from({ length: 24 }).map((_, idx) => {
-          const isEven = idx % 2 === 0
-          const borderColor =
-            idx % 6 === 0
-              ? 'border-yellow-400/20'
-              : idx % 6 === 2
-              ? 'border-pink-500/20'
-              : idx % 6 === 4
-              ? 'border-sky-400/20'
-              : 'border-white/10'
-          const bgColor = isEven ? 'bg-black/90' : 'bg-slate-950/75'
-          const dur = 8 + (idx % 5) * 1.3
-          return (
-            <motion.div
-              key={idx}
-              className={`relative h-[120%] -top-[10%] border-r ${borderColor} ${bgColor} ${idx >= 16 ? 'hidden sm:block' : ''}`}
-              animate={{ y: isEven ? ['-6%', '6%', '-6%'] : ['6%', '-6%', '6%'] }}
-              transition={{ duration: dur, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          )
-        })}
-      </div>
-
-      {/* Ambient tri-color glows */}
-      <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-30"
-        style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.4) 0%, transparent 70%)' }}
+      <img
+        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1920&q=90"
+        alt="Delicious MFC cakes and sweets"
+        className="w-full h-full object-cover object-center"
       />
+      {/* Balanced dark vignette so cakes & sweets are clearly visible while logo & text pop */}
       <div
-        className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-25"
-        style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.4) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-1/4 left-1/2 w-80 h-80 rounded-full blur-3xl opacity-20"
-        style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.4) 0%, transparent 70%)' }}
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.68) 65%, rgba(2,6,23,0.82) 100%)',
+        }}
       />
     </div>
 
