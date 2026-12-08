@@ -19,14 +19,14 @@ const HeroSection = () => (
       <img
         src="/images/hero-bakery-display.jpg"
         alt="Delicious MFC cakes and sweets display"
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center blur-[4px] scale-105"
       />
-      {/* Balanced dark vignette so cakes & sweets are clearly visible while logo & text pop */}
+      {/* Rich dark blur overlay so front MFC logo & headline pop cleanly */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 backdrop-blur-[2px]"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0.62) 65%, rgba(2,6,23,0.78) 100%)',
+            'radial-gradient(ellipse at center, rgba(2,6,23,0.72) 0%, rgba(2,6,23,0.82) 60%, rgba(2,6,23,0.92) 100%)',
         }}
       />
     </div>
