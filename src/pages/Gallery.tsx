@@ -2,16 +2,18 @@ import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ZoomIn } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
-import { galleryImages, galleryCategories } from '../data/gallery'
+import { useStore } from '../context/StoreContext'
+import { galleryCategories } from '../data/gallery'
 import type { GalleryImage } from '../data/gallery'
 
 const Gallery = () => {
+  const { gallery } = useStore()
   const [activeFilter, setActiveFilter] = useState('all')
   const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null)
 
   const filtered = useMemo(
-    () => activeFilter === 'all' ? galleryImages : galleryImages.filter((img) => img.category === activeFilter),
-    [activeFilter]
+    () => activeFilter === 'all' ? gallery : gallery.filter((img) => img.category === activeFilter),
+    [gallery, activeFilter]
   )
 
   return (

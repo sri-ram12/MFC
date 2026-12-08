@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import FoodCard from '../components/FoodCard'
 import WhatsAppButton from '../components/WhatsAppButton'
-import menuData, { getAllItems, searchItems } from '../data/menu'
+import { useStore } from '../context/StoreContext'
 import type { MenuItem } from '../data/menu'
 
 const VegFilter = {
@@ -17,6 +17,7 @@ const VegFilter = {
 type VegFilterKey = keyof typeof VegFilter
 
 const Menu = () => {
+  const { menuCategories } = useStore()
   const [searchParams, setSearchParams] = useSearchParams()
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState(searchParams.get('category') ?? 'all')
@@ -39,14 +40,21 @@ const Menu = () => {
   }
 
   const filteredItems = useMemo<MenuItem[]>(() => {
+    const allItems = menuCategories.flatMap((c) => c.items)
     let items: MenuItem[]
 
     if (searchQuery.trim()) {
-      items = searchItems(searchQuery)
+      const q = searchQuery.toLowerCase()
+      items = allItems.filter(
+        (item) =>
+          item.name.toLowerCase().includes(q) ||
+          item.description?.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+      )
     } else if (activeCategory === 'all') {
-      items = getAllItems()
+      items = allItems
     } else {
-      items = menuData.find((c) => c.id === activeCategory)?.items ?? []
+      items = menuCategories.find((c) => c.id === activeCategory)?.items ?? []
     }
 
     if (vegFilter !== 'all') {
@@ -58,9 +66,9 @@ const Menu = () => {
     }
 
     return items
-  }, [searchQuery, activeCategory, vegFilter, popularOnly])
+  }, [menuCategories, searchQuery, activeCategory, vegFilter, popularOnly])
 
-  const categoryTabs = [{ id: 'all', name: 'All Items', icon: '🍽️' }, ...menuData.map((c) => ({ id: c.id, name: c.name, icon: c.icon }))]
+  const categoryTabs = [{ id: 'all', name: 'All Items', icon: '🍽️' }, ...menuCategories.map((c) => ({ id: c.id, name: c.name, icon: c.icon }))]
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
@@ -243,7 +251,7 @@ const Menu = () => {
               </div>
             ) : activeCategory === 'all' ? (
               <div className="space-y-12">
-                {menuData.map((cat) => {
+                {menuCategories.map((cat) => {
                   const items = vegFilter !== 'all'
                     ? cat.items.filter((i) => i.veg === vegFilter)
                     : popularOnly
@@ -271,7 +279,7 @@ const Menu = () => {
             ) : (
               <div>
                 {(() => {
-                  const cat = menuData.find((c) => c.id === activeCategory)
+                  const cat = menuCategories.find((c) => c.id === activeCategory)
                   if (!cat) return null
                   const items = vegFilter !== 'all'
                     ? cat.items.filter((i) => i.veg === vegFilter)

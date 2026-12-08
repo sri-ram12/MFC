@@ -29,24 +29,36 @@ const FoodCard = ({ item, index = 0 }: FoodCardProps) => {
     : 'https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=400&q=75'
 
   const imageSrc = item.imageUrl ?? defaultImage
+  const isOutOfStock = item.inStock === false
 
   return (
     <motion.div
-      className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 group card-hover flex flex-col justify-between"
+      className={`bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 group card-hover flex flex-col justify-between ${
+        isOutOfStock ? 'opacity-80' : ''
+      }`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
-      whileHover={{ y: -4 }}
+      whileHover={{ y: isOutOfStock ? 0 : -4 }}
     >
       {/* Image container */}
       <div className="img-zoom-wrap relative h-36 sm:h-48 overflow-hidden bg-slate-950">
         <img
           src={imageSrc}
           alt={item.imageAlt ?? item.name}
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${isOutOfStock ? 'grayscale opacity-50' : ''}`}
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+
+        {/* Out of Stock overlay badge */}
+        {isOutOfStock && (
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/55 backdrop-blur-[1px] z-10">
+            <span className="bg-slate-950 border-2 border-pink-500 text-pink-400 text-xs font-poppins font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg">
+              Out of Stock
+            </span>
+          </div>
+        )}
 
         {/* Popular badge in Pink/Yellow */}
         {item.popular && (
@@ -94,7 +106,13 @@ const FoodCard = ({ item, index = 0 }: FoodCardProps) => {
             )}
           </div>
 
-          <WhatsAppButton itemName={item.name} variant="card" label="Enquire" className="flex-1 max-w-[120px]" />
+          {isOutOfStock ? (
+            <span className="flex-1 max-w-[120px] text-center py-2 px-3 rounded-xl bg-slate-100 text-slate-400 text-xs font-poppins font-bold cursor-not-allowed">
+              Unavailable
+            </span>
+          ) : (
+            <WhatsAppButton itemName={item.name} variant="card" label="Enquire" className="flex-1 max-w-[120px]" />
+          )}
         </div>
       </div>
     </motion.div>

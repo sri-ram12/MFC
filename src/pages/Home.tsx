@@ -1,21 +1,47 @@
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, ChevronRight, Star, Clock, ArrowRight, MessageCircle } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import AnimatedLogo from '../components/AnimatedLogo'
+import OfferBannerSection from '../components/OfferBannerSection'
 import WhatsAppButton from '../components/WhatsAppButton'
 import FoodCard from '../components/FoodCard'
+import { useStore } from '../context/StoreContext'
 import { business } from '../data/business'
 import { categories } from '../data/categories'
-import { getPopularItems } from '../data/menu'
-import { galleryImages } from '../data/gallery'
 
 // ─── Hero Section ─────────────────────────────────────────────
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Original dark ambient glow accents ── */}
-    <div className="absolute inset-0 z-0 pointer-events-none">
-      <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip" />
+    {/* ── Animated Black/Dark Kinetic Slides behind MFC Text ── */}
+    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
+
+      {/* Slide 1: Deep black diagonal panel sweeping left-to-right */}
+      <motion.div
+        className="absolute -inset-y-12 -left-1/4 w-3/4 bg-black/80 border-r border-yellow-400/20"
+        style={{ transform: 'skewX(-18deg)' }}
+        animate={{ x: ['-6%', '8%', '-6%'] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {/* Slide 2: Charcoal-black kinetic band sweeping right-to-left */}
+      <motion.div
+        className="absolute -inset-y-12 -right-1/4 w-2/3 bg-slate-900/75 border-l border-pink-500/20"
+        style={{ transform: 'skewX(-18deg)' }}
+        animate={{ x: ['6%', '-8%', '6%'] }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {/* Slide 3: Sleek center dark-black ribbon behind the MFC emblem */}
+      <motion.div
+        className="absolute inset-x-0 top-1/4 h-1/2 bg-gradient-to-r from-black/70 via-slate-950/90 to-black/70 border-y border-sky-400/15"
+        animate={{ opacity: [0.65, 0.95, 0.65], scaleY: [0.96, 1.04, 0.96] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {/* Ambient tri-color glows */}
       <div
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-30"
         style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.4) 0%, transparent 70%)' }}
@@ -243,7 +269,8 @@ const CategoriesSection = () => (
 
 // ─── Popular Items Showcase ──────────────────────────────────
 const PopularSection = () => {
-  const popularItems = getPopularItems().slice(0, 6)
+  const { menuCategories } = useStore()
+  const popularItems = menuCategories.flatMap((c) => c.items).filter((i) => i.popular).slice(0, 6)
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -366,7 +393,8 @@ const BakerySection = () => (
 
 // ─── Gallery Preview ─────────────────────────────────────────
 const GalleryPreview = () => {
-  const previewImages = galleryImages.slice(0, 6)
+  const { gallery } = useStore()
+  const previewImages = gallery.slice(0, 6)
 
   return (
     <section className="py-20 bg-slate-50">
@@ -636,6 +664,7 @@ const LocationSection = () => (
 const Home = () => (
   <main>
     <HeroSection />
+    <OfferBannerSection />
     <BrandIntroSection />
     <CategoriesSection />
     <PopularSection />

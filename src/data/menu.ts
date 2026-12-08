@@ -25,6 +25,7 @@ export interface MenuItem {
   imageUrl?: string
   imageAlt?: string
   enquireOnly?: boolean // show "Enquire" instead of price
+  inStock?: boolean     // defaults to true; false marks item as Out of Stock
 }
 
 export interface MenuCategory {
