@@ -1,8 +1,7 @@
-import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Phone, Sparkles } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Sparkles } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useStore, type OfferBanner, type BannerAccent } from '../context/StoreContext'
-import { business } from '../data/business'
 
 const ACCENT_MAP: Record<
   BannerAccent,
@@ -10,7 +9,6 @@ const ACCENT_MAP: Record<
     bandColor: string
     badgeBg: string
     badgeText: string
-    ringColor: string
     scriptColor: string
   }
 > = {
@@ -18,37 +16,32 @@ const ACCENT_MAP: Record<
     bandColor: '#FACC15',
     badgeBg: '#FACC15',
     badgeText: '#0F172A',
-    ringColor: 'rgba(250,204,21,0.75)',
     scriptColor: '#EAB308',
   },
   pink: {
     bandColor: '#EC4899',
     badgeBg: '#EC4899',
     badgeText: '#FFFFFF',
-    ringColor: 'rgba(236,72,153,0.75)',
     scriptColor: '#EC4899',
   },
   blue: {
     bandColor: '#38BDF8',
     badgeBg: '#38BDF8',
     badgeText: '#0F172A',
-    ringColor: 'rgba(56,189,248,0.75)',
     scriptColor: '#0284C7',
   },
 }
 
 /**
- * Diagonal geometric MFC Offer Banner Card
- * Inspired by classic food promotional flyers, strictly styled in MFC's
+ * Full-bleed edge-to-edge MFC Offer Banner Card
+ * Zero borders, zero buttons — strictly styled in MFC's
  * Yellow (#FACC15), Pink (#EC4899), Sky Blue (#38BDF8), Slate-950, & White theme.
  */
 export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
   const accent = ACCENT_MAP[banner.accentColor] ?? ACCENT_MAP.yellow
-  const waMessage = `Hello MFC! I saw your offer "${banner.title} - ${banner.subtitle}" (${banner.offerTag}). Please share details!`
-  const waUrl = `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(waMessage)}`
 
   return (
-    <div className="relative w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl border-0 bg-white select-none aspect-[4/5] flex flex-col justify-between">
+    <div className="relative w-full overflow-hidden bg-white select-none aspect-[4/5] flex flex-col justify-between">
       {/* ── Background Layer 1: Subtle light patterned top ── */}
       <div
         className="absolute inset-0 bg-white"
@@ -91,7 +84,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
       <div className="relative z-10 px-5 pt-5">
         <div className="flex items-center justify-between gap-2 mb-3">
           {/* MFC Brand Pill */}
-          <div className="inline-flex items-center gap-1.5 bg-slate-950 px-3 py-1 rounded-full shadow-sm">
+          <div className="inline-flex items-center gap-1.5 bg-slate-950 px-3 py-1 rounded-full">
             <span className="font-poppins font-black text-xs tracking-wider">
               <span style={{ color: '#FACC15' }}>M</span>
               <span style={{ color: '#EC4899' }}>F</span>
@@ -105,7 +98,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
           {/* Offer Tag */}
           {banner.offerTag && (
             <span
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-poppins font-black uppercase tracking-wide shadow-md"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-poppins font-black uppercase tracking-wide"
               style={{ backgroundColor: accent.badgeBg, color: accent.badgeText }}
             >
               <Sparkles className="w-3 h-3" />
@@ -133,7 +126,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
       {/* ── CENTERPIECE: Clean Borderless Circular Dish Photo ── */}
       <div className="relative z-10 flex items-center justify-center my-auto px-6">
         <div
-          className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden shadow-2xl"
+          className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden"
           style={{
             boxShadow: '0 18px 40px rgba(15,23,42,0.4)',
           }}
@@ -146,41 +139,18 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
         </div>
       </div>
 
-      {/* ── BOTTOM BAR: Description + Stacked Call/Location Pills + CTA ── */}
-      <div className="relative z-10 px-4 pb-4 space-y-2.5">
+      {/* ── BOTTOM BAR: Offer Description & Location (no buttons) ── */}
+      <div className="relative z-10 px-5 pb-5 space-y-2">
         {banner.description && (
-          <div className="bg-slate-950/85 backdrop-blur-sm text-white text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-xl text-center line-clamp-2">
+          <div className="bg-slate-950/85 backdrop-blur-sm text-white text-[11px] sm:text-xs font-medium px-3.5 py-2 rounded-xl text-center line-clamp-2">
             {banner.description}
           </div>
         )}
 
-        <div className="flex items-end justify-between gap-2">
-          {/* Left stacked pills matching reference flyer */}
-          <div className="space-y-1">
-            <a
-              href={`tel:${business.phone.primaryRaw}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-poppins font-extrabold shadow-md hover:opacity-90 transition-opacity"
-              style={{ backgroundColor: accent.badgeBg, color: accent.badgeText }}
-            >
-              <Phone className="w-3 h-3" />
-              Call Now - {business.phone.primary}
-            </a>
-            <div className="block">
-              <span className="inline-block bg-slate-900/90 text-slate-200 px-3 py-1 rounded-full text-[10px] font-poppins font-semibold">
-                Thagarapuvalasa, Visakhapatnam
-              </span>
-            </div>
-          </div>
-
-          {/* Right WhatsApp Order CTA */}
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-shrink-0 bg-slate-950 text-white hover:bg-slate-900 px-3.5 py-2 rounded-xl text-[11px] font-poppins font-bold shadow-lg transition-transform hover:scale-105"
-          >
-            Order Now →
-          </a>
+        <div className="text-center">
+          <span className="inline-block bg-slate-950/90 text-slate-200 px-3 py-1 rounded-full text-[10px] font-poppins font-semibold">
+            Thagarapuvalasa, Visakhapatnam
+          </span>
         </div>
       </div>
     </div>
@@ -192,92 +162,70 @@ const OfferBannerSection = () => {
   const activeBanners = banners.filter((b) => b.active)
   const [currentIdx, setCurrentIdx] = useState(0)
 
+  useEffect(() => {
+    if (activeBanners.length <= 1) return
+    const timer = window.setInterval(() => {
+      setCurrentIdx((i) => (i + 1) % activeBanners.length)
+    }, 4500)
+    return () => window.clearInterval(timer)
+  }, [activeBanners.length])
+
   if (activeBanners.length === 0) return null
 
   const safeIdx = currentIdx >= activeBanners.length ? 0 : currentIdx
-  const next = () => setCurrentIdx((i) => (i + 1) % activeBanners.length)
-  const prev = () => setCurrentIdx((i) => (i - 1 + activeBanners.length) % activeBanners.length)
 
   return (
-    <section className="py-16 bg-slate-950 relative overflow-hidden">
-      {/* Subtle tri-color ambient glow */}
-      <div
-        className="absolute top-0 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #FACC15 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #EC4899 0%, transparent 70%)' }}
-      />
+    <section className="pt-12 pb-0 bg-slate-950 relative overflow-hidden w-full">
+      {/* Section Heading */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+        <div className="flex items-center justify-center gap-1.5 mb-2">
+          <span className="w-4 h-1.5 rounded-full bg-yellow-400" />
+          <span className="w-4 h-1.5 rounded-full bg-pink-500" />
+          <span className="w-4 h-1.5 rounded-full bg-sky-400" />
+        </div>
+        <span className="text-xs font-poppins font-bold text-yellow-400 tracking-widest uppercase">
+          Today at MFC
+        </span>
+        <h2 className="mt-1.5 text-3xl sm:text-4xl font-black text-white">
+          Special Offers &amp; <span className="text-gradient-pink-blue">Live Updates</span>
+        </h2>
+      </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center mb-10">
-          <div className="flex items-center justify-center gap-1.5 mb-2">
-            <span className="w-4 h-1.5 rounded-full bg-yellow-400" />
-            <span className="w-4 h-1.5 rounded-full bg-pink-500" />
-            <span className="w-4 h-1.5 rounded-full bg-sky-400" />
+      {/* Desktop: Edge-to-Edge Full-Width Banners (0 gap, 0 side padding, 0 borders) */}
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-0 w-full">
+        {activeBanners.map((banner) => (
+          <OfferBannerCard key={banner.id} banner={banner} />
+        ))}
+      </div>
+
+      {/* Mobile: Edge-to-Edge Full-Width Auto-Sliding Banner (no buttons) */}
+      <div className="md:hidden relative w-full">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeBanners[safeIdx].id}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -24 }}
+            transition={{ duration: 0.25 }}
+            className="w-full"
+          >
+            <OfferBannerCard banner={activeBanners[safeIdx]} />
+          </motion.div>
+        </AnimatePresence>
+
+        {activeBanners.length > 1 && (
+          <div className="flex items-center justify-center gap-2 py-3 bg-slate-950">
+            {activeBanners.map((b, i) => (
+              <span
+                key={b.id}
+                onClick={() => setCurrentIdx(i)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  i === safeIdx ? 'w-6 bg-pink-500' : 'w-2 bg-slate-700'
+                }`}
+              />
+            ))}
           </div>
-          <span className="text-xs font-poppins font-bold text-yellow-400 tracking-widest uppercase">
-            Today at MFC
-          </span>
-          <h2 className="mt-1.5 text-3xl sm:text-4xl font-black text-white">
-            Special Offers &amp; <span className="text-gradient-pink-blue">Live Updates</span>
-          </h2>
-        </div>
-
-        {/* Desktop: show up to 3 banners side-by-side; Mobile: interactive carousel */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
-          {activeBanners.map((banner) => (
-            <OfferBannerCard key={banner.id} banner={banner} />
-          ))}
-        </div>
-
-        {/* Mobile Carousel */}
-        <div className="md:hidden relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeBanners[safeIdx].id}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.25 }}
-            >
-              <OfferBannerCard banner={activeBanners[safeIdx]} />
-            </motion.div>
-          </AnimatePresence>
-
-          {activeBanners.length > 1 && (
-            <div className="flex items-center justify-center gap-4 mt-5">
-              <button
-                onClick={prev}
-                aria-label="Previous offer"
-                className="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 text-white flex items-center justify-center hover:border-pink-500"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <div className="flex gap-1.5">
-                {activeBanners.map((b, i) => (
-                  <button
-                    key={b.id}
-                    onClick={() => setCurrentIdx(i)}
-                    aria-label={`Offer ${i + 1}`}
-                    className={`h-2 rounded-full transition-all ${
-                      i === safeIdx ? 'w-6 bg-pink-500' : 'w-2 bg-slate-700'
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                onClick={next}
-                aria-label="Next offer"
-                className="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 text-white flex items-center justify-center hover:border-pink-500"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </section>
   )
