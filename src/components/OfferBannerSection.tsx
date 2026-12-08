@@ -48,7 +48,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
   const waUrl = `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(waMessage)}`
 
   return (
-    <div className="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl bg-white select-none aspect-[4/5] flex flex-col justify-between">
+    <div className="relative w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl border-0 bg-white select-none aspect-[4/5] flex flex-col justify-between">
       {/* ── Background Layer 1: Subtle light patterned top ── */}
       <div
         className="absolute inset-0 bg-white"
@@ -130,23 +130,18 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
         </div>
       </div>
 
-      {/* ── CENTERPIECE: Circular Dish Photo with Dual Ring ── */}
+      {/* ── CENTERPIECE: Clean Borderless Circular Dish Photo ── */}
       <div className="relative z-10 flex items-center justify-center my-auto px-6">
         <div
-          className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full p-1.5 bg-slate-950 shadow-2xl"
+          className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden shadow-2xl"
           style={{
-            boxShadow: `0 18px 40px rgba(15,23,42,0.45), 0 0 0 3px rgba(255,255,255,0.85)`,
+            boxShadow: '0 18px 40px rgba(15,23,42,0.4)',
           }}
         >
           <img
             src={banner.imageUrl || 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=85'}
             alt={`${banner.title} - ${banner.subtitle}`}
             className="w-full h-full object-cover rounded-full"
-          />
-          {/* Subtle outer ring */}
-          <div
-            className="absolute -inset-2.5 rounded-full border-2 pointer-events-none"
-            style={{ borderColor: accent.ringColor }}
           />
         </div>
       </div>
