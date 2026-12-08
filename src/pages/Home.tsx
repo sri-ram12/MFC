@@ -17,8 +17,8 @@ const HeroSection = () => (
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
       <img
-        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1920&q=90"
-        alt="Delicious MFC cakes and sweets"
+        src="/images/hero-bakery-display.jpg"
+        alt="Delicious MFC cakes and sweets display"
         className="w-full h-full object-cover object-center"
       />
       {/* Balanced dark vignette so cakes & sweets are clearly visible while logo & text pop */}
@@ -26,7 +26,7 @@ const HeroSection = () => (
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.68) 65%, rgba(2,6,23,0.82) 100%)',
+            'radial-gradient(ellipse at center, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0.62) 65%, rgba(2,6,23,0.78) 100%)',
         }}
       />
     </div>
