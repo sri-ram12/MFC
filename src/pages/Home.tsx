@@ -17,16 +17,16 @@ const HeroSection = () => (
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
       <img
-        src="/images/hero-bakery-display.jpg"
-        alt="Delicious MFC cakes and sweets display"
-        className="w-full h-full object-cover object-center blur-[4px] scale-105"
+        src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1920&q=90"
+        alt="Fresh bakery pastries and croissants at MFC"
+        className="w-full h-full object-cover object-center"
       />
-      {/* Rich dark blur overlay so front MFC logo & headline pop cleanly */}
+      {/* Clean light-tinted overlay (no blur) so bakery food is crisp and front logo/text stay readable */}
       <div
-        className="absolute inset-0 backdrop-blur-[2px]"
+        className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(2,6,23,0.72) 0%, rgba(2,6,23,0.82) 60%, rgba(2,6,23,0.92) 100%)',
+            'linear-gradient(to bottom, rgba(15,23,42,0.42) 0%, rgba(15,23,42,0.52) 55%, rgba(15,23,42,0.65) 100%)',
         }}
       />
     </div>

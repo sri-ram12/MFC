@@ -32,7 +32,7 @@ const AnimatedLogo: FC<AnimatedLogoProps> = ({
         <div className="flex items-center tracking-tight leading-none gap-0.5">
           <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.46, color: '#FACC15', textShadow: '0 0 16px rgba(250,204,21,0.6)' }}>M</span>
           <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.46, color: '#EC4899', textShadow: '0 0 16px rgba(236,72,153,0.6)' }}>F</span>
-          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.46, color: '#38BDF8', textShadow: '0 0 16px rgba(56,189,248,0.6)' }}>C</span>
+          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size * 0.49, color: '#38BDF8', textShadow: '0 0 16px rgba(56,189,248,0.6)' }}>C</span>
         </div>
       </div>
     )
@@ -44,7 +44,7 @@ const AnimatedLogo: FC<AnimatedLogoProps> = ({
         <div className="flex items-center tracking-tight leading-none gap-1">
           <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#FACC15', textShadow: '0 0 18px rgba(250,204,21,0.6)' }}>M</span>
           <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#EC4899', textShadow: '0 0 18px rgba(236,72,153,0.6)' }}>F</span>
-          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size / 2.2, color: '#38BDF8', textShadow: '0 0 18px rgba(56,189,248,0.6)' }}>C</span>
+          <span style={{ fontFamily: 'Poppins, Arial Black, sans-serif', fontWeight: 900, fontSize: size / 2.08, color: '#38BDF8', textShadow: '0 0 18px rgba(56,189,248,0.6)' }}>C</span>
         </div>
         <span
           style={{
@@ -117,14 +117,14 @@ const AnimatedLogo: FC<AnimatedLogoProps> = ({
           F
         </span>
 
-        {/* C Letter (Vibrant Electric Sky Blue, Ultra-Thick 900) */}
+        {/* C Letter (Vibrant Electric Sky Blue, Ultra-Thick 900, optically matched to M & F) */}
         <span
           style={{
             fontFamily: 'Poppins, Arial Black, sans-serif',
             fontWeight: 900,
-            fontSize: size * 0.55,
+            fontSize: size * 0.59,
             color: '#38BDF8',
-            textShadow: '0 0 24px rgba(56,189,248,0.8), 0 4px 18px rgba(56,189,248,0.4)',
+            textShadow: '0 0 24px rgba(56,189,248,0.85), 0 4px 18px rgba(56,189,248,0.45)',
             letterSpacing: '-0.02em',
             display: 'inline-block',
             transform: 'none',
