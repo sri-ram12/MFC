@@ -18,25 +18,29 @@ const HeroSection = () => (
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
 
-      {/* Vertical sliding black/dark columns with crisp straight vertical lines */}
-      <div className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8">
-        {[
-          { bg: 'bg-black/85', border: 'border-yellow-400/20', dir: -1, dur: 9 },
-          { bg: 'bg-slate-900/70', border: 'border-white/10', dir: 1, dur: 11 },
-          { bg: 'bg-black/90', border: 'border-pink-500/20', dir: -1, dur: 10 },
-          { bg: 'bg-slate-950/80', border: 'border-white/15', dir: 1, dur: 12 },
-          { bg: 'bg-black/90', border: 'border-sky-400/20', dir: -1, dur: 10.5 },
-          { bg: 'bg-slate-900/75', border: 'border-white/10', dir: 1, dur: 11.5 },
-          { bg: 'bg-black/85', border: 'border-yellow-400/15', dir: -1, dur: 9.5 },
-          { bg: 'bg-slate-950/85', border: 'border-pink-500/15', dir: 1, dur: 12.5 },
-        ].map((col, idx) => (
-          <motion.div
-            key={idx}
-            className={`relative h-[120%] -top-[10%] border-r ${col.border} ${col.bg} ${idx >= 6 ? 'hidden sm:block' : ''}`}
-            animate={{ y: col.dir > 0 ? ['-6%', '6%', '-6%'] : ['6%', '-6%', '6%'] }}
-            transition={{ duration: col.dur, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        ))}
+      {/* Dense vertical sliding black/dark columns with crisp straight vertical lines */}
+      <div className="absolute inset-0 grid grid-cols-16 sm:grid-cols-24">
+        {Array.from({ length: 24 }).map((_, idx) => {
+          const isEven = idx % 2 === 0
+          const borderColor =
+            idx % 6 === 0
+              ? 'border-yellow-400/20'
+              : idx % 6 === 2
+              ? 'border-pink-500/20'
+              : idx % 6 === 4
+              ? 'border-sky-400/20'
+              : 'border-white/10'
+          const bgColor = isEven ? 'bg-black/90' : 'bg-slate-950/75'
+          const dur = 8 + (idx % 5) * 1.3
+          return (
+            <motion.div
+              key={idx}
+              className={`relative h-[120%] -top-[10%] border-r ${borderColor} ${bgColor} ${idx >= 16 ? 'hidden sm:block' : ''}`}
+              animate={{ y: isEven ? ['-6%', '6%', '-6%'] : ['6%', '-6%', '6%'] }}
+              transition={{ duration: dur, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          )
+        })}
       </div>
 
       {/* Ambient tri-color glows */}
@@ -68,16 +72,10 @@ const HeroSection = () => (
       </div>
 
       {/* HEADLINE */}
-      <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight mt-3 mb-3 max-w-2xl drop-shadow-sm">
+      <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight mt-3 mb-7 max-w-2xl drop-shadow-sm">
         The Authentic Multi-Cuisine Dining &amp;{' '}
         <span className="text-gradient-brand">Bakery Experience</span>
       </h1>
-
-      {/* DESCRIPTION */}
-      <p className="text-slate-300 text-sm sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto font-medium">
-        Biryanis, starters, Indo-Chinese, North Indian, Pizza, Burgers —
-        plus our legendary live bakery and traditional sweets counter since 1996.
-      </p>
 
       {/* CLEAN DIRECT ACTION BUTTONS (NO CLUTTER) */}
       <div className="flex flex-wrap items-center justify-center gap-3.5">

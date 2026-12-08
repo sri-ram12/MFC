@@ -83,11 +83,23 @@ function getInitialMenu(): MenuCategory[] {
   }))
 }
 
+const BLUE_BANNER_SEED_KEY = 'mfc_blue_banner_seeded_v1'
+
 function loadState(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedState>
+      let banners = Array.isArray(parsed.banners) ? parsed.banners : defaultBanners
+      const blueBanner = defaultBanners.find((b) => b.accentColor === 'blue')
+      if (
+        blueBanner &&
+        !localStorage.getItem(BLUE_BANNER_SEED_KEY) &&
+        !banners.some((b) => b.id === blueBanner.id)
+      ) {
+        banners = [...banners, blueBanner]
+        localStorage.setItem(BLUE_BANNER_SEED_KEY, '1')
+      }
       return {
         menuCategories: Array.isArray(parsed.menuCategories) && parsed.menuCategories.length > 0
           ? parsed.menuCategories
@@ -95,7 +107,7 @@ function loadState(): PersistedState {
         gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0
           ? parsed.gallery
           : galleryImages,
-        banners: Array.isArray(parsed.banners) ? parsed.banners : defaultBanners,
+        banners,
         emergencyStop: parsed.emergencyStop ?? defaultEmergencyStop,
         adminPasswordHash: parsed.adminPasswordHash || DEFAULT_ADMIN_HASH,
       }
@@ -103,6 +115,7 @@ function loadState(): PersistedState {
   } catch {
     // Fallback to defaults if storage is corrupted
   }
+  localStorage.setItem(BLUE_BANNER_SEED_KEY, '1')
   return {
     menuCategories: getInitialMenu(),
     gallery: galleryImages,
