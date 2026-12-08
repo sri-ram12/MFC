@@ -10,28 +10,26 @@ import { useStore } from '../context/StoreContext'
 import { business } from '../data/business'
 import { categories } from '../data/categories'
 
-const FALLING_PARTICLES = Array.from({ length: 28 }, (_, i) => ({
+const FALLING_FOOD_PARTICLES = [
+  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
+  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
+  '🥐', '🧁', '🍰', '🍪', '🍩', '🍫', '🥨', '🎂',
+].map((item, i) => ({
   id: i,
-  left: `${(i * 37 + 5) % 98}%`,
-  size: 3 + (i % 4) * 2,
-  duration: 7 + (i % 6) * 2.2,
-  delay: (i % 7) * -1.4,
-  drift: (i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 8),
-  color:
-    i % 4 === 0
-      ? 'rgba(250,204,21,0.85)'
-      : i % 4 === 1
-      ? 'rgba(236,72,153,0.75)'
-      : i % 4 === 2
-      ? 'rgba(56,189,248,0.75)'
-      : 'rgba(255,255,255,0.8)',
+  item,
+  left: `${(i * 41 + 3) % 95}%`,
+  size: 16 + (i % 4) * 4,
+  duration: 8 + (i % 6) * 2.1,
+  delay: (i % 8) * -1.5,
+  drift: (i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 10),
+  spin: (i % 2 === 0 ? 1 : -1) * (15 + (i % 3) * 12),
 }))
 
 // ─── Hero Section ─────────────────────────────────────────────
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Single Bakery Background + Live Falling Sparkle/Sugar-Dust Particles ── */}
+    {/* ── Single Bakery Background + Live Falling Food Item Particles ── */}
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
       <img
@@ -48,23 +46,23 @@ const HeroSection = () => (
         }}
       />
 
-      {/* Live falling particles (golden sugar dust / warm sparkles) */}
-      {FALLING_PARTICLES.map((p) => (
+      {/* Live falling food item particles only */}
+      {FALLING_FOOD_PARTICLES.map((p) => (
         <motion.span
           key={p.id}
-          className="absolute rounded-full pointer-events-none"
+          aria-hidden="true"
+          className="absolute select-none pointer-events-none leading-none"
           style={{
             left: p.left,
-            top: '-5%',
-            width: p.size,
-            height: p.size,
-            backgroundColor: p.color,
-            boxShadow: `0 0 ${p.size * 2.5}px ${p.color}`,
+            top: '-8%',
+            fontSize: p.size,
+            filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.45))',
           }}
           animate={{
-            y: ['0vh', '105vh'],
+            y: ['0vh', '108vh'],
             x: [0, p.drift, 0],
-            opacity: [0, 0.9, 0.9, 0],
+            rotate: [0, p.spin, -p.spin * 0.5, 0],
+            opacity: [0, 0.85, 0.85, 0],
           }}
           transition={{
             duration: p.duration,
@@ -72,7 +70,9 @@ const HeroSection = () => (
             repeat: Infinity,
             ease: 'linear',
           }}
-        />
+        >
+          {p.item}
+        </motion.span>
       ))}
     </div>
 
