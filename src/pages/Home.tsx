@@ -14,37 +14,30 @@ import { categories } from '../data/categories'
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Straight-Line Black Kinetic Slides behind MFC Text ── */}
+    {/* ── Straight Vertical Black Lines & Slides behind MFC Text ── */}
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
 
-      {/* Straight horizontal black slide 1 (top band) */}
-      <motion.div
-        className="absolute top-0 left-0 right-0 h-1/3 bg-black/85 border-b border-yellow-400/20"
-        animate={{ x: ['-12%', '12%', '-12%'] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Straight horizontal black slide 2 (middle band behind MFC text) */}
-      <motion.div
-        className="absolute top-1/3 left-0 right-0 h-1/3 bg-slate-900/80 border-y border-pink-500/20"
-        animate={{ x: ['12%', '-12%', '12%'] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Straight horizontal black slide 3 (bottom band) */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-1/3 bg-black/85 border-t border-sky-400/20"
-        animate={{ x: ['-8%', '8%', '-8%'] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Straight vertical sliding wipe line across the background */}
-      <motion.div
-        className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-black/60 to-transparent border-x border-white/5"
-        animate={{ x: ['-40%', '240%'] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
-      />
+      {/* Vertical sliding black/dark columns with crisp straight vertical lines */}
+      <div className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8">
+        {[
+          { bg: 'bg-black/85', border: 'border-yellow-400/20', dir: -1, dur: 9 },
+          { bg: 'bg-slate-900/70', border: 'border-white/10', dir: 1, dur: 11 },
+          { bg: 'bg-black/90', border: 'border-pink-500/20', dir: -1, dur: 10 },
+          { bg: 'bg-slate-950/80', border: 'border-white/15', dir: 1, dur: 12 },
+          { bg: 'bg-black/90', border: 'border-sky-400/20', dir: -1, dur: 10.5 },
+          { bg: 'bg-slate-900/75', border: 'border-white/10', dir: 1, dur: 11.5 },
+          { bg: 'bg-black/85', border: 'border-yellow-400/15', dir: -1, dur: 9.5 },
+          { bg: 'bg-slate-950/85', border: 'border-pink-500/15', dir: 1, dur: 12.5 },
+        ].map((col, idx) => (
+          <motion.div
+            key={idx}
+            className={`relative h-[120%] -top-[10%] border-r ${col.border} ${col.bg} ${idx >= 6 ? 'hidden sm:block' : ''}`}
+            animate={{ y: col.dir > 0 ? ['-6%', '6%', '-6%'] : ['6%', '-6%', '6%'] }}
+            transition={{ duration: col.dur, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
+      </div>
 
       {/* Ambient tri-color glows */}
       <div
