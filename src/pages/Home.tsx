@@ -22,12 +22,12 @@ const HeroSection = () => (
         alt="Fresh bakery pastries and croissants at MFC"
         className="absolute inset-0 w-full h-full object-cover object-center"
         animate={{
-          scale: [1.02, 1.12, 1.02],
-          x: ['-1.5%', '1.5%', '-1.5%'],
-          y: ['0%', '-1.5%', '0%'],
+          scale: [1.02, 1.07, 1.02],
+          x: ['-0.8%', '0.8%', '-0.8%'],
+          y: ['0%', '-0.8%', '0%'],
         }}
         transition={{
-          duration: 18,
+          duration: 32,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
