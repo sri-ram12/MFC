@@ -58,6 +58,17 @@ const defaultBanners: OfferBanner[] = [
     active: true,
     createdAt: new Date().toISOString(),
   },
+  {
+    id: 'banner-evening-pizza',
+    title: 'Evening Combo',
+    subtitle: 'Loaded Pizza & Starters',
+    offerTag: 'HOT & FRESH',
+    description: 'Crispy starters, Indo-Chinese & oven-fresh pizzas — perfect for family evenings at MFC!',
+    imageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85',
+    accentColor: 'blue',
+    active: true,
+    createdAt: new Date().toISOString(),
+  },
 ]
 
 const defaultEmergencyStop: EmergencyStopState = {

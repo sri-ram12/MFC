@@ -48,7 +48,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
   const waUrl = `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(waMessage)}`
 
   return (
-    <div className="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white select-none aspect-[4/5] flex flex-col justify-between">
+    <div className="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl bg-white select-none aspect-[4/5] flex flex-col justify-between">
       {/* ── Background Layer 1: Subtle light patterned top ── */}
       <div
         className="absolute inset-0 bg-white"
@@ -154,7 +154,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
       {/* ── BOTTOM BAR: Description + Stacked Call/Location Pills + CTA ── */}
       <div className="relative z-10 px-4 pb-4 space-y-2.5">
         {banner.description && (
-          <div className="bg-slate-950/85 backdrop-blur-sm text-white text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-xl text-center line-clamp-2 border border-white/10">
+          <div className="bg-slate-950/85 backdrop-blur-sm text-white text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-xl text-center line-clamp-2">
             {banner.description}
           </div>
         )}
@@ -171,7 +171,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
               Call Now - {business.phone.primary}
             </a>
             <div className="block">
-              <span className="inline-block bg-slate-900/90 text-slate-200 px-3 py-1 rounded-full text-[10px] font-poppins font-semibold border border-white/15">
+              <span className="inline-block bg-slate-900/90 text-slate-200 px-3 py-1 rounded-full text-[10px] font-poppins font-semibold">
                 Thagarapuvalasa, Visakhapatnam
               </span>
             </div>
@@ -182,7 +182,7 @@ export const OfferBannerCard = ({ banner }: { banner: OfferBanner }) => {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 bg-slate-950 text-white hover:bg-slate-900 border border-white/25 px-3.5 py-2 rounded-xl text-[11px] font-poppins font-bold shadow-lg transition-transform hover:scale-105"
+            className="flex-shrink-0 bg-slate-950 text-white hover:bg-slate-900 px-3.5 py-2 rounded-xl text-[11px] font-poppins font-bold shadow-lg transition-transform hover:scale-105"
           >
             Order Now →
           </a>
@@ -204,7 +204,7 @@ const OfferBannerSection = () => {
   const prev = () => setCurrentIdx((i) => (i - 1 + activeBanners.length) % activeBanners.length)
 
   return (
-    <section className="py-16 bg-slate-950 relative overflow-hidden border-t border-b border-slate-800">
+    <section className="py-16 bg-slate-950 relative overflow-hidden">
       {/* Subtle tri-color ambient glow */}
       <div
         className="absolute top-0 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"

@@ -14,31 +14,36 @@ import { categories } from '../data/categories'
 const HeroSection = () => (
   <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-slate-950">
 
-    {/* ── Animated Black/Dark Kinetic Slides behind MFC Text ── */}
+    {/* ── Straight-Line Black Kinetic Slides behind MFC Text ── */}
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 section-accent-strip z-20" />
 
-      {/* Slide 1: Deep black diagonal panel sweeping left-to-right */}
+      {/* Straight horizontal black slide 1 (top band) */}
       <motion.div
-        className="absolute -inset-y-12 -left-1/4 w-3/4 bg-black/80 border-r border-yellow-400/20"
-        style={{ transform: 'skewX(-18deg)' }}
-        animate={{ x: ['-6%', '8%', '-6%'] }}
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-0 left-0 right-0 h-1/3 bg-black/85 border-b border-yellow-400/20"
+        animate={{ x: ['-12%', '12%', '-12%'] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Slide 2: Charcoal-black kinetic band sweeping right-to-left */}
+      {/* Straight horizontal black slide 2 (middle band behind MFC text) */}
       <motion.div
-        className="absolute -inset-y-12 -right-1/4 w-2/3 bg-slate-900/75 border-l border-pink-500/20"
-        style={{ transform: 'skewX(-18deg)' }}
-        animate={{ x: ['6%', '-8%', '6%'] }}
+        className="absolute top-1/3 left-0 right-0 h-1/3 bg-slate-900/80 border-y border-pink-500/20"
+        animate={{ x: ['12%', '-12%', '12%'] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Slide 3: Sleek center dark-black ribbon behind the MFC emblem */}
+      {/* Straight horizontal black slide 3 (bottom band) */}
       <motion.div
-        className="absolute inset-x-0 top-1/4 h-1/2 bg-gradient-to-r from-black/70 via-slate-950/90 to-black/70 border-y border-sky-400/15"
-        animate={{ opacity: [0.65, 0.95, 0.65], scaleY: [0.96, 1.04, 0.96] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute bottom-0 left-0 right-0 h-1/3 bg-black/85 border-t border-sky-400/20"
+        animate={{ x: ['-8%', '8%', '-8%'] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {/* Straight vertical sliding wipe line across the background */}
+      <motion.div
+        className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-black/60 to-transparent border-x border-white/5"
+        animate={{ x: ['-40%', '240%'] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
       />
 
       {/* Ambient tri-color glows */}
